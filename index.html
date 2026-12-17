@@ -111,12 +111,25 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 </section>
 
 <style>
-.figs{border-bottom:1px solid var(--line)}
-.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fig{padding:28px 20px 28px 0;border-right:1px solid var(--line)}.fig+.fig{padding-left:20px}.fig:last-child{border-right:0}
-.fig b{display:block;font:850 clamp(30px,3.6vw,44px)/1 Archivo,sans-serif;font-stretch:115%;margin-bottom:8px}
-.fig span{font-size:14.5px;color:var(--soft);display:block;line-height:1.45}
-@media(max-width:760px){.figs .wrap{grid-template-columns:1fr 1fr}.fig{padding:20px 12px 20px 0}.fig:nth-child(2){border-right:0}.fig:nth-child(3){padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
+.figs{border-bottom:1px solid var(--line);padding:clamp(28px,4vw,44px) 0}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fig{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+.fig:hover{background:var(--panel);border-color:var(--mus)}
+.fig .ft{font:700 14px "Public Sans",sans-serif;color:var(--deep)}
+.fig b{font:850 clamp(28px,3vw,38px)/1 Archivo,sans-serif;font-stretch:115%}
+.fig .fd{font-size:15px;line-height:1.5;color:var(--soft);flex:1}
+.mb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:12.5px;color:var(--soft)}
+.mb i{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.mb i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--mus);border-radius:5px}
+.mb.o i::after{background:var(--soft);opacity:.55}
+.mb.coin i::before{content:"";position:absolute;top:-3px;bottom:-3px;left:50%;border-left:2px dashed var(--ink);z-index:1;opacity:.6}
+.mb em{font-style:normal;font-weight:700;color:var(--ink);text-align:right}
+.pp{display:flex;flex-wrap:wrap;gap:6px}
+.pp span{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
+.pp span.w{background:var(--mus);border-color:var(--mus);color:var(--onmus)}
+.fig .go{font-size:14px;font-weight:600;color:var(--link)}
+@media(max-width:980px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.figs .wrap{grid-template-columns:1fr}}
 .do{padding:clamp(56px,8vw,96px) 0}
 .do .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
 .do h3{font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
@@ -133,10 +146,37 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 </style>
 <section class="figs" aria-label="Highlights">
  <div class="wrap">
-  <div class="fig"><b>97.2%</b><span>full-hide rate for Parda's PII redaction, against 51.3% for an off-the-shelf model</span></div>
-  <div class="fig"><b>0.99 → 0.50</b><span>AUROC of a hallucination probe once answers are negated: it can't see truth</span></div>
-  <div class="fig"><b>3.47M</b><span>public contract awards cleaned and validated for TenderGraph India</span></div>
-  <div class="fig"><b>Best Paper</b><span>IEEE ICIIET 2025, plus papers at IEEE RICE and IEEE DELCON 2026</span></div>
+  <a class="fig" href="#p-parda">
+   <span class="ft">Parda</span>
+   <b>97 in 100</b>
+   <span class="fd">documents come out with every private detail hidden. An off-the-shelf model manages about half.</span>
+   <div class="mb"><span>Parda</span><i style="--w:97.2%"></i><em>97.2%</em></div>
+   <div class="mb o"><span>Off-the-shelf</span><i style="--w:51.3%"></i><em>51.3%</em></div>
+   <span class="go">See how it works</span>
+  </a>
+  <a class="fig" href="#p-cause">
+   <span class="ft">CAUSE audit</span>
+   <b>0.99 to a coin toss</b>
+   <span class="fd">A medical hallucination detector looked near-perfect. Flip each answer to say the opposite and it can no longer tell them apart. The dashed line is a coin toss.</span>
+   <div class="mb coin"><span>As tested</span><i style="--w:99.4%"></i><em>0.99</em></div>
+   <div class="mb coin"><span>Answers flipped</span><i style="--w:49.9%"></i><em>0.50</em></div>
+   <span class="go">See the audit</span>
+  </a>
+  <a class="fig" href="#p-tender">
+   <span class="ft">TenderGraph India</span>
+   <b>3.47 million</b>
+   <span class="fd">government contracts cleaned and cross-checked from 15 years of public records, to spot tenders with suspiciously little competition.</span>
+   <div class="mb o"><span>Raw rows</span><i style="--w:100%"></i><em>4.9M</em></div>
+   <div class="mb"><span>Clean awards</span><i style="--w:70.8%"></i><em>3.47M</em></div>
+   <span class="go">See the data</span>
+  </a>
+  <a class="fig" href="#papers">
+   <span class="ft">Research</span>
+   <b>3 IEEE papers</b>
+   <span class="fd">presented at conferences in two years, one of them winning Best Paper.</span>
+   <div class="pp"><span class="w">ICIIET 2025, Best Paper</span><span>RICE 2026</span><span>DELCON 2026</span></div>
+   <span class="go">See publications</span>
+  </a>
  </div>
 </section>
 
@@ -207,7 +247,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .ba .lb.l{left:10px}.ba .lb.r{right:10px}
 #baR{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 </style>
-  <article class="proj" data-c="sys">
+  <article class="proj" data-c="sys" id="p-parda">
    <div>
     <h3>Parda: privacy-first redaction for Indian documents</h3>
     <div class="meta"><span class="live">Live in the browser</span><span>Sep 2026 to present</span><span>English, Hindi, Kannada</span></div>
@@ -251,7 +291,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 #abInfo{margin-top:16px;font-size:15px;min-height:4.5em;border-left:3px solid var(--mus);padding-left:12px}
 .verdict{display:inline-block;margin-top:6px;font:800 14px Archivo,sans-serif;font-stretch:115%;background:var(--bar);color:#F6E7B8;padding:5px 10px;border-radius:5px}
 </style>
-  <article class="proj flip" data-c="int">
+  <article class="proj flip" data-c="int" id="p-cause">
    <div>
     <h3>CAUSE: auditing a hallucination detector that can't see truth</h3>
     <div class="meta"><span>Jun to Jul 2026, revised as v2</span><span>Gemma-2-2B-it, Gemma Scope SAE</span><span>Under review</span></div>
@@ -317,7 +357,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .checks b{font:800 22px Archivo,sans-serif;display:block}.checks span{font-size:13.5px;color:var(--soft);display:block;line-height:1.4;margin-top:4px}
 .wip{display:inline-block;font:700 13px "Public Sans",sans-serif;background:var(--mus2);color:var(--ink);padding:3px 10px;border-radius:999px}
 </style>
-  <article class="proj flip" data-c="data">
+  <article class="proj flip" data-c="data" id="p-tender">
    <div>
     <h3>TenderGraph India: spotting weak competition in public procurement</h3>
     <div class="meta"><span class="wip">In progress</span><span>Nov 2026 to present</span><span>Python, Power BI</span></div>
@@ -633,6 +673,8 @@ if(!RM)requestAnimationFrame(tick);
 $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
  $$('#work [data-c]').forEach(el=>el.hidden=!(f==='all'||el.dataset.c.split(' ').includes(f)));
  const m=$('#minis');m.hidden=!$$('#minis .mini').some(x=>!x.hidden)}));
+
+$$('a.fig').forEach(a=>a.addEventListener('click',()=>{const c=$$('.chip')[0];if(c.getAttribute('aria-pressed')!=='true')c.click()}));
 
 /* Parda before/after */
 const ba=$('#ba'),baR=$('#baR');const setX=v=>ba.style.setProperty('--x',v+'%');
