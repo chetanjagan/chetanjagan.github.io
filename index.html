@@ -15,7 +15,7 @@
 <meta property="og:title" content="Chetan Jagannatha: ML systems and interpretability">
 <meta property="og:description" content="Parda, CAUSE, GPT-2 feature steering, TenderGraph India and IEEE papers.">
 <meta property="og:url" content="https://chetanjagan.github.io/">
-<meta property="og:image" content="https://chetanjagan.github.io/img/og.jpg">
+<meta property="og:image" content="https://chetanjagan.github.io/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chetanjagan.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FBEC5D'/%3E%3Crect x='6' y='10' width='20' height='5' rx='1' fill='%231D1A12'/%3E%3Crect x='6' y='18' width='13' height='5' rx='1' fill='%231D1A12'/%3E%3C/svg%3E">
@@ -92,7 +92,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 <section class="hero" id="top">
  <div class="wrap">
   <div>
-   <figure class="ph"><img src="img/photo.jpg" width="480" height="600" alt="Portrait of Chetan Jagannatha"><span class="pii face" data-t="Face"></span></figure>
+   <figure class="ph"><img src="photo.jpg" width="480" height="600" alt="Portrait of Chetan Jagannatha"><span class="pii face" data-t="Face"></span></figure>
    <h1><span>Chetan</span><span>Jagannatha</span></h1>
    <p class="lede" data-steer="hero">I build machine-learning systems end to end, then check whether they learned what we think they learned.</p>
    <p class="sub">Currently an AI Product Intern at Innerverse Private Ltd. Third-year B.Tech in Computer Science (Data Science) at RV University, Bengaluru, with a CGPA of 9.19. My research is in sparse-autoencoder interpretability and AI safety; my engineering ships models that run entirely in the browser.</p>
@@ -229,8 +229,8 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
      <button aria-pressed="false" data-doc="rent">Rental agreement</button>
     </div>
     <div class="ba" id="ba">
-     <img id="baA" src="img/kyc_b.jpg" alt="Document after Parda redaction, with personal details covered by black bars">
-     <div class="top"><img id="baB" src="img/kyc_a.jpg" alt="Original synthetic document before redaction"></div>
+     <img id="baA" src="kyc_b.jpg" alt="Document after Parda redaction, with personal details covered by black bars">
+     <div class="top"><img id="baB" src="kyc_a.jpg" alt="Original synthetic document before redaction"></div>
      <div class="h"></div><span class="lb l">Redacted</span><span class="lb r">Original</span>
      <input id="baR" type="range" min="0" max="100" value="50" aria-label="Drag to compare original and redacted document">
     </div>
@@ -637,7 +637,7 @@ $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.
 /* Parda before/after */
 const ba=$('#ba'),baR=$('#baR');const setX=v=>ba.style.setProperty('--x',v+'%');
 baR.addEventListener('input',()=>setX(baR.value));
-$$('[data-doc]').forEach(b=>b.addEventListener('click',()=>{$$('[data-doc]').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=b.dataset.doc;$('#baA').src=`img/${d}_b.jpg`;$('#baB').src=`img/${d}_a.jpg`;baR.value=50;setX(50)}));
+$$('[data-doc]').forEach(b=>b.addEventListener('click',()=>{$$('[data-doc]').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=b.dataset.doc;$('#baA').src=`${d}_b.jpg`;$('#baB').src=`${d}_a.jpg`;baR.value=50;setX(50)}));
 
 /* CAUSE bars */
 const AB=[
