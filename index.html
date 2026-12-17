@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Built for GitHub Pages. Edit text directly in this file; images live in /img. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chetan Jagannatha</title>
+<meta name="claude:search" content="A personal portfolio website for a machine-learning engineer and researcher, in a soft corn-yellow and ink palette. Visitors read a short profile, explore projects through interactive visuals such as a before-and-after redaction slider, bar charts and signal animations, and follow links to live demos, code and papers. A floating toolbar can black out personal details across the page or rewrite project summaries from plain English to technical, plus a command-palette search.">
+<meta name="description" content="Chetan Jagannatha: ML systems and interpretability research. Parda, CAUSE audit, GPT-2 SAE steering, TenderGraph India and IEEE publications.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FBEC5D">
+<meta name="author" content="Chetan Jagannatha">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chetan Jagannatha: ML systems and interpretability">
+<meta property="og:description" content="Parda, CAUSE, GPT-2 feature steering, TenderGraph India and IEEE papers.">
+<meta property="og:url" content="https://chetanjagan.github.io/">
+<meta property="og:image" content="https://chetanjagan.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chetanjagan.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FBEC5D'/%3E%3Crect x='6' y='10' width='20' height='5' rx='1' fill='%231D1A12'/%3E%3Crect x='6' y='18' width='13' height='5' rx='1' fill='%231D1A12'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: mustard fields + ink type + redaction-bar motif; cobalt only for links/focus. Archivo Expanded for display, Public Sans for reading. */
+:root{color-scheme:light dark;--bg:light-dark(#FFFDF6,#15130D);--ink:light-dark(#1D1A12,#F3ECD9);--soft:light-dark(#5E5640,#B9AF95);--line:light-dark(#E6DCC0,#352F20);--panel:light-dark(#FBF4E1,#1E1B12);--mus:light-dark(#D9B526,#D4B23A);--mus2:light-dark(#FBF3BE,#3B3420);--field:light-dark(#FBEC5D,#D6BC50);--deep:light-dark(#7A5A05,#E9C25A);--link:light-dark(#2346C8,#9DB1FF);--bar:#17140C;--onmus:#1D1A12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,50px);font-weight:800}h3{font-size:clamp(22px,2.4vw,28px);font-weight:750}
+a{color:var(--link);text-underline-offset:3px}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;font:600 15px "Public Sans",sans-serif;color:inherit;background:none;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn.fill{background:var(--onmus);color:#F6E7B8;border-color:var(--onmus)}.btn:hover{background:var(--onmus);color:#F6E7B8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--link);z-index:60}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:800 18px Archivo,sans-serif;font-stretch:120%;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{width:22px;height:12px;background:var(--mus);display:inline-block;border-radius:2px}
+nav.top{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.top a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
+#kbtn{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--soft);font:500 14px "Public Sans",sans-serif;cursor:pointer;white-space:nowrap}
+#kbtn kbd{font:600 12px "Public Sans",sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg)}
+@media(max-width:860px){nav.top{display:none}#kbtn{margin-left:auto}}
+</style>
+<div id="prog"></div>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top"><i></i>Chetan Jagannatha</a>
+  <nav class="top" aria-label="Sections">
+   <a href="#work">Work</a><a href="#papers">Papers</a><a href="#path">Timeline</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="kbtn" type="button" aria-label="Open quick search">Jump to <kbd>Ctrl K</kbd></button>
+ </div>
+</header>
+
+<style>
+.hero{background:var(--field);color:var(--onmus);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(42px,6.2vw,86px);font-weight:900;font-stretch:112%;line-height:.95;letter-spacing:-.02em}
+.hero h1>span{display:block;position:relative;width:fit-content}
+.hero h1>span::after{content:"";position:absolute;inset:6% -2% 4% -1%;background:var(--bar);transform-origin:right;animation:unredact .9s cubic-bezier(.7,0,.2,1) forwards}
+.hero h1>span:nth-child(2)::after{animation-delay:.18s}
+@keyframes unredact{to{transform:scaleX(0)}}
+.ph{position:relative;margin:0 0 26px;width:clamp(104px,11vw,148px);aspect-ratio:4/5;border-radius:16px;overflow:visible;box-shadow:8px 8px 0 #17140C;animation:phin .7s cubic-bezier(.2,.7,.2,1) both}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px;border:3px solid #17140C}
+.ph .face{position:absolute;left:23%;top:6%;width:54%;height:62%;border-radius:4px}
+.ph .face:not(.on){box-shadow:none}
+@keyframes phin{from{opacity:0;transform:translateY(10px)}}
+.hero .lede{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:30ch;margin:28px 0 14px;font-weight:500}
+.hero .sub{max-width:52ch;margin-bottom:28px;opacity:.88}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.gridbox{position:relative;aspect-ratio:1/1;max-height:520px;width:100%;justify-self:end}
+#feat{width:100%;height:100%;display:block;cursor:crosshair;border-radius:6px}
+.act{background:color-mix(in srgb,var(--mus) 60%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--mus) 60%,transparent);border-radius:3px;transition:background .3s}
+.hero .act,#contact .act{background:#17140C;color:#F6E7B8;box-shadow:0 0 0 2px #17140C}
+#tip{position:absolute;pointer-events:none;background:var(--bar);color:#F6E7B8;font:500 13px/1.35 "Public Sans",sans-serif;padding:7px 10px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .15s;transform:translate(-50%,calc(-100% - 12px))}
+.gridcap{font-size:13px;margin-top:10px;opacity:.85;max-width:46ch}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.gridbox{max-height:360px;aspect-ratio:16/10;justify-self:stretch}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <figure class="ph"><img src="img/photo.jpg" width="480" height="600" alt="Portrait of Chetan Jagannatha"><span class="pii face" data-t="Face"></span></figure>
+   <h1><span>Chetan</span><span>Jagannatha</span></h1>
+   <p class="lede" data-steer="hero">I build machine-learning systems end to end, then check whether they learned what we think they learned.</p>
+   <p class="sub">Currently an AI Product Intern at Innerverse Private Ltd. Third-year B.Tech in Computer Science (Data Science) at RV University, Bengaluru, with a CGPA of 9.19. My research is in sparse-autoencoder interpretability and AI safety; my engineering ships models that run entirely in the browser.</p>
+   <div class="cta">
+    <a class="btn fill" href="#work">See my work</a>
+    <a class="btn" href="https://github.com/chetanjagan" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/chetanj0804" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="btn" type="button" data-copy="chethanjagannathabtech24@rvu.edu.in">Copy email</button>
+   </div>
+  </div>
+  <div>
+   <div class="gridbox"><canvas id="feat" aria-label="Animated grid of sparse-autoencoder features; hover a cell to see its label"></canvas><div id="tip" role="status"></div></div>
+   <p class="gridcap" id="gcap">Each cell is one feature of a sparse autoencoder; the outlined ones carry labels I found in GPT-2's layer 8. Click one to probe this page with it. Activations here are animated for illustration.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.figs{border-bottom:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{padding:28px 20px 28px 0;border-right:1px solid var(--line)}.fig+.fig{padding-left:20px}.fig:last-child{border-right:0}
+.fig b{display:block;font:850 clamp(30px,3.6vw,44px)/1 Archivo,sans-serif;font-stretch:115%;margin-bottom:8px}
+.fig span{font-size:14.5px;color:var(--soft);display:block;line-height:1.45}
+@media(max-width:760px){.figs .wrap{grid-template-columns:1fr 1fr}.fig{padding:20px 12px 20px 0}.fig:nth-child(2){border-right:0}.fig:nth-child(3){padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}}
+.do{padding:clamp(56px,8vw,96px) 0}
+.do .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.do h3{font-size:22px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.do h3 i{width:28px;height:10px;background:var(--mus);border-radius:2px;flex:none}
+.do p{color:var(--soft);font-size:16px}
+@media(max-width:760px){.do .cols{grid-template-columns:1fr}}
+.xp{margin-top:clamp(40px,6vw,64px)}.xp>h3{font-size:22px;margin-bottom:14px}
+.xr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.xr:last-child{border-bottom:1px solid var(--line)}
+.xr b{display:block;font:750 19px/1.3 Archivo,sans-serif;font-stretch:108%}.xr div>span{color:var(--soft);font-size:15.5px;display:block;margin-top:2px}
+.xr time{font-weight:600;font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.now{font:700 12.5px "Public Sans",sans-serif;font-style:normal;background:var(--mus);color:var(--onmus);padding:3px 9px;border-radius:999px}
+@media(max-width:600px){.xr{grid-template-columns:1fr}}
+</style>
+<section class="figs" aria-label="Highlights">
+ <div class="wrap">
+  <div class="fig"><b>97.2%</b><span>full-hide rate for Parda's PII redaction, against 51.3% for an off-the-shelf model</span></div>
+  <div class="fig"><b>0.99 → 0.50</b><span>AUROC of a hallucination probe once answers are negated: it can't see truth</span></div>
+  <div class="fig"><b>3.47M</b><span>public contract awards cleaned and validated for TenderGraph India</span></div>
+  <div class="fig"><b>Best Paper</b><span>IEEE ICIIET 2025, plus papers at IEEE RICE and IEEE DELCON 2026</span></div>
+ </div>
+</section>
+
+<section class="do" id="about">
+ <div class="wrap">
+  <h2>Three kinds of work</h2>
+  <div class="cols">
+   <div><h3><i></i>Build systems</h3><p>From synthetic data and fine-tuning to ONNX export, quantization and a TypeScript port with parity tests in CI. Parda runs a full OCR, NER and vision pipeline on your own device.</p></div>
+   <div><h3><i></i>Audit what models learn</h3><p>Sparse autoencoders, activation patching, steering and concept erasure, used to test whether a classifier's score reflects the concept it claims or a shortcut in the data.</p></div>
+   <div><h3><i></i>Analyse public data</h3><p>Large, messy public datasets turned into validated tables and clear findings: procurement awards, air quality against disease burden, traffic during emergencies.</p></div>
+  </div>
+  <div class="xp" id="experience">
+   <h3>Experience</h3>
+   <div class="xr"><div><b>AI Product Intern</b><span>Innerverse Private Ltd</span></div><time><em class="now">Current</em>Dec 2026 to present</time></div>
+   <div class="xr"><div><b>Summer Research Intern</b><span>RV University, supervised by Dr. Rashmi S. Built and evaluated Brain-Heart Fusion, which became an IEEE DELCON 2026 paper.</span></div><time>May to Jul 2026</time></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#work{padding:clamp(56px,8vw,96px) 0;background:var(--panel);border-block:1px solid var(--line)}
+.whead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Public Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line);align-items:start}
+.proj.flip>.vis{order:-1}
+.proj[hidden]{display:none}
+.meta{font-size:14px;color:var(--soft);margin:10px 0 18px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.meta .live{color:var(--deep);font-weight:700}
+.proj p{font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.stats.s4{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{border-left:3px solid var(--mus);padding:2px 0 2px 12px}
+.stats b{display:block;font:800 24px/1.1 Archivo,sans-serif;font-stretch:112%}.stats span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block;margin-top:3px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.links a.sec{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.links a:hover{background:var(--mus);color:var(--onmus);border-color:var(--mus)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.stack span{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--mus2);color:var(--ink)}
+.vis{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
+.vcap{font-size:13.5px;color:var(--soft);margin:12px 2px 0;line-height:1.45}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.seg button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px "Public Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--mus);border-color:var(--mus);color:var(--onmus)}
+@media(max-width:900px){.proj{grid-template-columns:1fr}.proj.flip>.vis{order:0}}
+</style>
+<section id="work">
+ <div class="wrap">
+  <div class="whead">
+   <h2>Projects and research</h2>
+   <div class="chips" role="group" aria-label="Filter projects">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="sys">Systems</button>
+    <button class="chip" aria-pressed="false" data-f="int">Interpretability</button>
+    <button class="chip" aria-pressed="false" data-f="data">Data and signals</button>
+   </div>
+  </div>
+
+<style>
+.ba{position:relative;overflow:hidden;border-radius:8px;background:#ddd;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.ba img{display:block;width:100%;height:auto;pointer-events:none}
+.ba .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.ba .top img{height:100%;object-fit:cover}
+.ba .h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--mus);transform:translateX(-50%)}
+.ba .h::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;border-radius:50%;background:var(--mus);border:3px solid var(--bar);transform:translate(-50%,-50%)}
+.ba .lb{position:absolute;top:10px;font:700 13px "Public Sans",sans-serif;background:var(--bar);color:#F6E7B8;padding:4px 9px;border-radius:5px}
+.ba .lb.l{left:10px}.ba .lb.r{right:10px}
+#baR{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+</style>
+  <article class="proj" data-c="sys">
+   <div>
+    <h3>Parda: privacy-first redaction for Indian documents</h3>
+    <div class="meta"><span class="live">Live in the browser</span><span>Sep 2026 to present</span><span>English, Hindi, Kannada</span></div>
+    <p data-steer="parda">Parda finds and blacks out personal data in loan forms, payslips, ID cards and bank statements: Aadhaar and PAN numbers, phones, names, addresses, bank and UPI details, plus faces, signatures, QR codes and stamps. Two OCR engines, a fine-tuned multilingual GLiNER, checksum rules and a YOLO11n detector work together, and the whole pipeline runs on your device, so documents never leave it.</p>
+    <div class="stats s4">
+     <div><b>97.2%</b><span>fully hidden, vs 51.3% off-the-shelf with the same rules</span></div>
+     <div><b>87.4%</b><span>on unseen, phone-photographed layouts</span></div>
+     <div><b>165 s → 17 s</b><span>hardest page, after the WebGPU port</span></div>
+     <div><b>1.1 GB → 555 MB</b><span>text model, with 0.0 points of accuracy lost</span></div>
+    </div>
+    <p>I trained on 30,000 synthetic labelled documents, then ported everything to TypeScript with 51 golden-file parity tests in CI. Naive 8-bit quantization destroyed the model (36% agreement), so I quantized only its embedding table.</p>
+    <div class="links"><a href="https://chetanjagan.github.io/Parda/" target="_blank" rel="noopener">Try the live demo</a><a class="sec" href="https://github.com/chetanjagan/Parda" target="_blank" rel="noopener">Source code</a><a class="sec" href="https://huggingface.co/chetan-0804/parda-web-models" target="_blank" rel="noopener">Models on Hugging Face</a></div>
+    <div class="stack"><span>PyTorch</span><span>GLiNER</span><span>YOLO11</span><span>Tesseract</span><span>EasyOCR</span><span>ONNX Runtime Web</span><span>WebGPU</span><span>TypeScript</span></div>
+   </div>
+   <div class="vis">
+    <div class="seg" role="group" aria-label="Choose a document">
+     <button aria-pressed="true" data-doc="kyc">KYC form, phone photo</button>
+     <button aria-pressed="false" data-doc="kn">Kannada voter ID</button>
+     <button aria-pressed="false" data-doc="rent">Rental agreement</button>
+    </div>
+    <div class="ba" id="ba">
+     <img id="baA" src="img/kyc_b.jpg" alt="Document after Parda redaction, with personal details covered by black bars">
+     <div class="top"><img id="baB" src="img/kyc_a.jpg" alt="Original synthetic document before redaction"></div>
+     <div class="h"></div><span class="lb l">Redacted</span><span class="lb r">Original</span>
+     <input id="baR" type="range" min="0" max="100" value="50" aria-label="Drag to compare original and redacted document">
+    </div>
+    <p class="vcap">Drag across the page, or use the arrow keys. These are Parda's own outputs on synthetic test documents from the repository; I pixelated the stock face photos in the originals.</p>
+   </div>
+  </article>
+
+<style>
+.ab{display:grid;gap:14px}
+.ab .row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.ab .nm{font-size:14.5px;font-weight:600;line-height:1.3}
+.ab .tr{position:relative;height:34px;background:var(--panel);border-radius:6px}
+.ab .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:var(--mus);transition:width .9s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font:800 14px Archivo,sans-serif;color:var(--onmus);white-space:nowrap}
+.ab .row.base .fl{background:var(--ink);color:var(--bg)}
+.ab .fl.alt{top:auto;height:10px;bottom:-12px;background:var(--link);padding:0;font-size:0}
+.ab .chance{position:absolute;top:-6px;bottom:-6px;left:50%;border-left:2px dashed var(--soft)}
+.ab .row.on .tr{outline:2px solid var(--ink);outline-offset:2px}
+#abInfo{margin-top:16px;font-size:15px;min-height:4.5em;border-left:3px solid var(--mus);padding-left:12px}
+.verdict{display:inline-block;margin-top:6px;font:800 14px Archivo,sans-serif;font-stretch:115%;background:var(--bar);color:#F6E7B8;padding:5px 10px;border-radius:5px}
+</style>
+  <article class="proj flip" data-c="int">
+   <div>
+    <h3>CAUSE: auditing a hallucination detector that can't see truth</h3>
+    <div class="meta"><span>Jun to Jul 2026, revised as v2</span><span>Gemma-2-2B-it, Gemma Scope SAE</span><span>Under review</span></div>
+    <p data-steer="cause">A logistic probe on Gemma Scope sparse-autoencoder features detects medical hallucinations on MedHallu with AUROC 0.99, far ahead of a zero-shot judge at chance. CAUSE is the intervention-based audit I designed to ask why. Negate a grounded answer and the probe drops to chance; swap one entity or number and it barely moves.</p>
+    <div class="stats">
+     <div><b>0.994</b><span>AUROC on an external set never used for training</span></div>
+     <div><b>0.499</b><span>grounded answer vs its own negation</span></div>
+     <div><b>1.9%</b><span>of the logit gap carried by hedge words</span></div>
+    </div>
+    <p>Version 2 tested my first explanation, hedging, and withdrew it. The probe survives a voice inversion that wipes out a word-level classifier, so it tracks a deeper signature of how the dataset was generated. Only interventions on the representation itself reveal that; a text-only audit would conclude "it's just wording".</p>
+    <div class="links"><a href="https://github.com/chetanjagan/gemma-mechanistic-audit" target="_blank" rel="noopener">Audit code and results</a></div>
+    <div class="stack"><span>PyTorch</span><span>Transformers</span><span>Gemma Scope</span><span>LEACE-style erasure</span><span>NLI verification</span><span>Bootstrap CIs</span></div>
+   </div>
+   <div class="vis">
+    <div class="seg" role="group" aria-label="Classifier to show">
+     <button aria-pressed="false" id="abTf">Compare a word-level classifier</button>
+    </div>
+    <div class="ab" id="ab"></div>
+    <div id="abInfo"></div>
+    <p class="vcap">Probe AUROC under counterfactual edits, from the repository's v2 results. The dashed line is chance. Select a bar for the edit behind it.</p>
+   </div>
+  </article>
+
+<style>
+.steer .pr{font:600 15px "Public Sans",sans-serif;padding:12px 14px;background:var(--panel);border-radius:8px;margin-bottom:12px}
+.steer .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.steer .out div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.55;min-height:150px}
+.steer .out h4{margin:0 0 6px;font:700 13.5px "Public Sans",sans-serif;color:var(--soft)}
+.steer mark{background:var(--mus);color:var(--onmus);padding:0 3px;border-radius:3px}
+@media(max-width:520px){.steer .out{grid-template-columns:1fr}}
+</style>
+  <article class="proj" data-c="int">
+   <div>
+    <h3>Steering GPT-2 with features it learned itself</h3>
+    <div class="meta"><span class="live">Live demo on Hugging Face</span><span>Jun to Jul 2026</span><span>GPT-2 Small, layer 8</span></div>
+    <p data-steer="gpt2">I trained a sparse autoencoder on GPT-2's layer-8 residual stream, splitting each 768-dimensional vector into 3,072 cleaner concept slots, and labelled features by reading their top activations. Adding a feature's decoder direction during generation proves it is causal: the visual-perception feature makes every steered story start seeing things.</p>
+    <div class="stats">
+     <div><b>96.4%</b><span>variance explained by the SAE</span></div>
+     <div><b>8</b><span>features confirmed causal by steering</span></div>
+     <div><b>21.8%</b><span>chain-of-thought faithfulness under activation patching</span></div>
+    </div>
+    <p>The faithfulness experiment extends Lanham et al. (2023). In the demo you pick a feature, set its strength, and compare a normal and a steered continuation side by side.</p>
+    <div class="links"><a href="https://huggingface.co/spaces/chetan-0804/gpt2-feature-steering" target="_blank" rel="noopener">Open the live demo</a><a class="sec" href="https://github.com/chetanjagan/llm-sae-interpretability" target="_blank" rel="noopener">Source code</a></div>
+    <div class="stack"><span>TransformerLens</span><span>SAELens</span><span>PyTorch</span><span>Gradio</span></div>
+   </div>
+   <div class="vis steer">
+    <div class="seg" role="group" aria-label="Choose a prompt" id="spr"></div>
+    <div class="pr" id="sp"></div>
+    <div class="out"><div><h4>Baseline</h4><span id="sb"></span></div><div><h4>Steered: feature #2793, +0.3</h4><span id="ss"></span></div></div>
+    <p class="vcap">Real generations from the repository. Highlighted words are visual-perception language: absent from every baseline, present in every steered output.</p>
+   </div>
+  </article>
+
+<style>
+.fun{display:grid;gap:12px}
+.fun .r{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.fun .t{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}.fun .t b{font:800 16px Archivo,sans-serif}
+.fun .tr{height:30px;background:var(--panel);border-radius:6px;overflow:hidden}
+.fun .fl{height:100%;width:0;background:var(--mus);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.fun .fl.x{background:repeating-linear-gradient(135deg,var(--bar) 0 6px,#3a3220 6px 12px)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.checks div{background:var(--panel);border-radius:8px;padding:12px}
+.checks b{font:800 22px Archivo,sans-serif;display:block}.checks span{font-size:13.5px;color:var(--soft);display:block;line-height:1.4;margin-top:4px}
+.wip{display:inline-block;font:700 13px "Public Sans",sans-serif;background:var(--mus2);color:var(--ink);padding:3px 10px;border-radius:999px}
+</style>
+  <article class="proj flip" data-c="data">
+   <div>
+    <h3>TenderGraph India: spotting weak competition in public procurement</h3>
+    <div class="meta"><span class="wip">In progress</span><span>Nov 2026 to present</span><span>Python, Power BI</span></div>
+    <p data-steer="tender">A six-script Python pipeline turns two crawls of India's Central Public Procurement Portal (13 GB) into one validated table of contract awards from 2011 to 2026. On top of it, I'm building a Power BI audit dashboard with a star schema and red flags for single bids, supplier concentration and suspiciously short bidding windows.</p>
+    <p>To check the data is real, I matched it against the official Kerala and Tamil Nadu e-tender portals and against Competition Commission of India cartel orders, and found a court-confirmed cartel tender inside it.</p>
+    <div class="stack"><span>Python</span><span>Pandas</span><span>Power Query</span><span>Power BI</span><span>DAX</span></div>
+   </div>
+   <div class="vis">
+    <div class="fun" id="fun">
+     <div class="r"><div class="t"><span>Award rows across both crawls</span><b>4.9M</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
+     <div class="r"><div class="t"><span>Duplicates removed</span><b>1.45M</b></div><div class="tr"><div class="fl x" data-w="29.6"></div></div></div>
+     <div class="r"><div class="t"><span>Distinct, validated contract awards</span><b>3.47M</b></div><div class="tr"><div class="fl" data-w="70.8"></div></div></div>
+    </div>
+    <div class="checks">
+     <div><b>11 of 11</b><span>sampled awards matched state e-tender portals</span></div>
+     <div><b>6 cases</b><span>of CCI cartel orders cross-checked, covering 107 firms</span></div>
+     <div><b>1 cartel</b><span>court-confirmed tender found in the data</span></div>
+    </div>
+    <p class="vcap">Cleaning funnel from the pipeline; bar lengths are to scale.</p>
+   </div>
+  </article>
+
+<style>
+#ecg{color:var(--ink);width:100%;height:220px;display:block;border-radius:8px;background:var(--panel)}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--soft);margin-top:10px}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+</style>
+  <article class="proj" data-c="data int">
+   <div>
+    <h3>Brain-Heart Fusion: reading emotion from EEG and ECG together</h3>
+    <div class="meta"><span>Summer research intern, RV University</span><span>May to Jul 2026</span><span>Supervisor: Dr. Rashmi S</span></div>
+    <p data-steer="bhf">I implemented and trained DBCMA, a dual-branch cross-modal attention network on raw EEG and ECG from the DREAMER dataset (23 subjects), and ran the subject-independent 5-fold evaluation and attention analysis. The work became a co-authored paper presented at IEEE DELCON 2026, BITS Pilani.</p>
+    <div class="stats">
+     <div><b>67.89%</b><span>arousal accuracy, 1.4 to 4.5 points above baselines</span></div>
+     <div><b>0.517</b><span>macro-F1, the honest metric on imbalanced labels</span></div>
+     <div><b>1.6×</b><span>attention around ECG R-peaks, above chance</span></div>
+    </div>
+    <p>The analysis also showed that plain accuracy misleads here: with imbalanced labels, macro-F1 tells the real story.</p>
+    <div class="stack"><span>PyTorch</span><span>Cross-modal attention</span><span>EEG</span><span>ECG</span><span>Subject-independent CV</span></div>
+   </div>
+   <div class="vis">
+    <canvas id="ecg" aria-label="Animated ECG trace with attention concentrated around each R-peak"></canvas>
+    <div class="leg"><span><i style="background:var(--ink)"></i>ECG trace</span><span><i style="background:var(--mus)"></i>Where attention concentrates</span></div>
+    <p class="vcap">Illustrative signal, drawn to show the finding: the model's attention gathers around R-peaks.</p>
+   </div>
+  </article>
+
+<style>
+#sr{width:100%;aspect-ratio:16/10;display:block;border-radius:8px;image-rendering:pixelated;background:var(--panel)}
+</style>
+  <article class="proj flip" data-c="sys">
+   <div>
+    <h3>SYNAPSE-SR: sharper satellite imagery for Smart India Hackathon</h3>
+    <div class="meta"><span>Smart India Hackathon 2026, SIH26142 (NTRO)</span><span>Team of 6</span><span>Cleared college round</span></div>
+    <p data-steer="sr">Our team built a deep-learning system that upscales Sentinel-2 imagery from 10 m to 2 m per pixel, combining a physics-based baseline with a Mamba-based network. I contributed architectural refinements that improved the model and sourced the datasets for training and evaluation.</p>
+    <div class="stats">
+     <div><b>5 of 7</b><span>measures led on the ESA opensr-test benchmark</span></div>
+     <div><b>178</b><span>benchmark scenes evaluated</span></div>
+     <div><b>5×</b><span>finer ground resolution, 10 m to 2 m</span></div>
+    </div>
+    <p>National result awaited.</p>
+    <div class="stack"><span>PyTorch</span><span>Mamba</span><span>Sentinel-2</span><span>Super-resolution</span></div>
+   </div>
+   <div class="vis">
+    <div class="seg" role="group" aria-label="Resolution">
+     <button aria-pressed="true" data-r="10">10 m per pixel</button>
+     <button aria-pressed="false" data-r="2">2 m per pixel</button>
+    </div>
+    <canvas id="sr" aria-label="Synthetic landscape shown at coarse and fine resolution"></canvas>
+    <p class="vcap">Illustration of the resolution change on a generated landscape, not real satellite output.</p>
+   </div>
+  </article>
+
+<style>
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.mini h3{font-size:20px;margin-bottom:8px}.mini .meta{margin:0 0 12px}
+.mini p{font-size:15.5px;color:var(--soft);flex:1}
+.mini .big{font:850 30px/1 Archivo,sans-serif;font-stretch:115%;margin:6px 0 4px}
+.mini .links a{min-height:40px;font-size:14px}
+@media(max-width:900px){.minis{grid-template-columns:1fr}}
+</style>
+  <div class="minis" id="minis">
+   <div class="mini" data-c="int">
+    <h3>Safety steering in Gemma-2</h3>
+    <div class="meta"><span>Jun to Jul 2026</span></div>
+    <div class="big">0% refusals</div>
+    <p>A probe over 16,384 SAE latents in Gemma-2-2B-it separates safe from unsafe prompts and stays robust to jailbreak wrappers (94.5% vs 94.8%). Steering along it drove refusals to 0% with 0% benign degradation.</p>
+   </div>
+   <div class="mini" data-c="data">
+    <h3>Rerouting traffic after accidents</h3>
+    <div class="meta"><span>IEEE ICIIET 2025</span><span class="live">Best Paper Award</span></div>
+    <div class="big">28% faster</div>
+    <p>A three-tier hybrid rerouting system in SUMO and TraCI reached 86.7% rerouting success and cut emergency response time by 28% against four published benchmarks.</p>
+    <div class="links"><a class="sec" href="https://doi.org/10.1109/ICIIET65921.2025.11379308" target="_blank" rel="noopener">Read the paper</a></div>
+   </div>
+   <div class="mini" data-c="data">
+    <h3>Air pollution and heart and lung disease</h3>
+    <div class="meta"><span>IEEE RICE 2026</span><span>First author</span></div>
+    <div class="big">29 cities</div>
+    <p>Linking five pollutants to Global Burden of Disease death rates with Spearman and partial correlation and LOOCV-validated SVR. NO₂ predicted chronic respiratory and ischaemic heart disease better than PM2.5.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#papers{padding:clamp(56px,8vw,96px) 0}
+.pubs{margin-top:36px;display:grid;gap:0}
+.pub{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.pub .y{font:800 22px Archivo,sans-serif;font-stretch:115%}
+.pub h3{font-size:19px;font-stretch:105%;line-height:1.3;margin-bottom:6px}
+.pub p{margin:0;color:var(--soft);font-size:15px}
+.badge{display:inline-block;font:700 13px "Public Sans",sans-serif;background:var(--mus);color:var(--onmus);padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.pub>a{font-weight:600;font-size:15px;white-space:nowrap}
+@media(max-width:700px){.pub{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="papers">
+ <div class="wrap">
+  <h2>Publications</h2>
+  <div class="pubs">
+   <div class="pub"><div class="y">2026</div><div><h3>Multi-Pollutant Correlates of Cardiorespiratory Disease Burden Across Indian Cities</h3><p>IEEE RICE 2026, CMR Engineering College, Hyderabad. First author, presented 6 November 2026.</p></div><span></span></div>
+   <div class="pub"><div class="y">2026</div><div><h3>Brain-Heart Fusion: Cross-Modal Attention Network for Physiological Emotion Recognition</h3><p>IEEE DELCON 2026, BITS Pilani, Rajasthan. Co-author, presented 21 November 2026.</p></div><span></span></div>
+   <div class="pub"><div class="y">2026</div><div><h3>CAUSE: An Intervention-Based Audit of Sparse-Autoencoder Safety Classifiers</h3><p>Sole author. Under review.</p></div><a href="https://github.com/chetanjagan/gemma-mechanistic-audit" target="_blank" rel="noopener">Code</a></div>
+   <div class="pub"><div class="y">2025</div><div><h3>Optimized Urban Traffic Simulation Using SUMO with Post-Accident Rerouting <span class="badge">Best Paper</span></h3><p>IEEE ICIIET 2025. Co-author.</p></div><a href="https://doi.org/10.1109/ICIIET65921.2025.11379308" target="_blank" rel="noopener">DOI</a></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#path{padding:clamp(56px,8vw,96px) 0;background:var(--panel);border-block:1px solid var(--line)}
+.tl{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7.5em;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:2em;padding:0 0 26px;position:relative}
+.tl li::before{content:"";position:absolute;left:calc(7.5em - 6px);top:6px;width:14px;height:14px;border-radius:3px;background:var(--mus);border:2px solid var(--panel)}
+.tl time{font-weight:700;font-size:14.5px;text-align:right;padding-top:1px}
+.tl b{display:block;font-size:17px}.tl span{color:var(--soft);font-size:15px}
+@media(max-width:560px){.tl::before{left:6px}.tl li{grid-template-columns:1fr;gap:2px;padding-left:30px}.tl li::before{left:0}.tl time{text-align:left}}
+</style>
+<section id="path">
+ <div class="wrap">
+  <h2>Timeline</h2>
+  <ol class="tl">
+   <li><time>2024</time><div><b>Started B.Tech at RV University, Bengaluru</b><span>Computer Science and Engineering (Data Science), with a minor in Innovation, Entrepreneurship and Product Development. Expected 2028.</span></div></li>
+   <li><time>2025</time><div><b>Best Paper Award, IEEE ICIIET 2025</b><span>Post-accident traffic rerouting in SUMO.</span></div></li>
+   <li><time>May 2026</time><div><b>Summer research intern, RV University</b><span>Brain-Heart Fusion on EEG and ECG, through July.</span></div></li>
+   <li><time>Jun 2026</time><div><b>Interpretability and AI safety research</b><span>GPT-2 feature steering, the CAUSE audit and safety steering in Gemma-2.</span></div></li>
+   <li><time>Sep 2026</time><div><b>Started Parda</b><span>Now live, running entirely in the browser.</span></div></li>
+   <li><time>Nov 2026</time><div><b>Two conference presentations</b><span>IEEE RICE 2026 on 6 November as first author; IEEE DELCON 2026 on 21 November.</span></div></li>
+   <li><time>Nov 2026</time><div><b>Started TenderGraph India</b><span>Procurement red-flag analysis, in progress.</span></div></li>
+   <li><time>9 Dec 2026</time><div><b>Joined Innerverse Private Ltd</b><span>AI Product Intern.</span></div></li>
+   <li><time>Now</time><div><b>Smart India Hackathon 2026, Team SYNAPSE-SR</b><span>Cleared the college-level round; national result awaited.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+#skills{padding:clamp(56px,8vw,96px) 0}
+.sk{display:grid;gap:0;margin-top:36px}
+.sk>div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:17px;font-stretch:108%;line-height:1.3}
+.sk .stack{margin:0}
+.sk .stack span{font-size:14.5px;padding:6px 12px;background:var(--panel);border:1px solid var(--line)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.edu div{border:1px solid var(--line);border-radius:14px;padding:22px}
+.edu b{display:block;font:750 19px/1.25 Archivo,sans-serif;font-stretch:108%;margin-bottom:6px}.edu div>span{color:var(--soft);font-size:15px;display:block;line-height:1.5}
+@media(max-width:700px){.sk>div{grid-template-columns:1fr;gap:10px}.edu{grid-template-columns:1fr}}
+</style>
+<section id="skills">
+ <div class="wrap">
+  <h2>Skills and education</h2>
+  <div class="sk" id="sk"></div>
+  <div class="edu">
+   <div><b>RV University, Bengaluru</b><span>B.Tech, Computer Science and Engineering (Data Science), expected 2028. CGPA 9.19. Minor in Innovation, Entrepreneurship and Product Development.</span></div>
+   <div><b>Microsoft certification</b><span>Generative AI in Azure AI Foundry.</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#contact{background:var(--field);color:var(--onmus);padding:clamp(56px,9vw,110px) 0}
+#contact h2{font-size:clamp(36px,6vw,72px);font-stretch:125%;font-weight:900;max-width:16ch}
+#contact p{font-size:19px;max-width:48ch;margin:20px 0 28px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:22px}
+.mail code{font:700 clamp(16px,2.2vw,22px) "Public Sans",sans-serif;background:var(--bar);color:#F6E7B8;padding:10px 16px;border-radius:8px;overflow-wrap:anywhere}
+footer{padding:22px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section id="contact">
+ <div class="wrap">
+  <h2>Let's work on something that has to be right.</h2>
+  <p>I'm open to research internships and ML engineering roles, especially in interpretability, AI safety and privacy-preserving systems.</p>
+  <div class="mail"><code>chethanjagannathabtech24@rvu.edu.in</code><button class="btn fill" type="button" data-copy="chethanjagannathabtech24@rvu.edu.in">Copy email</button></div>
+  <div class="cta">
+   <a class="btn" href="mailto:chethanjagannathabtech24@rvu.edu.in">Write an email</a>
+   <a class="btn" href="https://linkedin.com/in/chetanj0804" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn" href="https://github.com/chetanjagan" target="_blank" rel="noopener">GitHub</a>
+   <a class="btn" href="https://huggingface.co/chetan-0804" target="_blank" rel="noopener">Hugging Face</a>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Chetan Jagannatha, Bengaluru</span><span>Press Ctrl K to jump anywhere</span></div></footer>
+
+<style>
+#pal{position:fixed;inset:0;z-index:80;background:rgba(20,16,8,.55);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+#pal.open{display:flex}
+#pal .box{width:min(600px,100%);background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+#pq{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 17px "Public Sans",sans-serif;padding:18px 20px;outline:none}
+#pl{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+#pl li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:8px;cursor:pointer;font-size:15.5px}
+#pl li small{color:var(--soft);font-size:13px;white-space:nowrap}
+#pl li.on{background:var(--mus);color:var(--onmus)}#pl li.on small{color:var(--onmus)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--bar);color:#F6E7B8;padding:12px 18px;border-radius:10px;font-weight:600;font-size:15px;opacity:0;transition:.25s;z-index:90;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<style>
+.pii{position:relative;border-radius:2px;transition:background .25s,color .25s}
+.pii.on{background:light-dark(#17140C,#E9DFC4);color:transparent!important;box-shadow:0 0 0 1px light-dark(#17140C,#E9DFC4);cursor:help}
+.hero .pii.on,#contact .pii.on{background:#17140C;box-shadow:0 0 0 1px #17140C}
+.pii.on:hover::after{content:attr(data-t);position:absolute;left:0;top:calc(100% + 4px);z-index:40;font:700 11.5px/1 "Public Sans",sans-serif;letter-spacing:0;color:var(--onmus);background:var(--mus);padding:4px 7px;border-radius:4px;white-space:nowrap}
+#scan{position:fixed;left:0;right:0;top:0;height:3px;background:var(--mus);box-shadow:0 0 24px 8px color-mix(in srgb,var(--mus) 60%,transparent);z-index:70;opacity:0;pointer-events:none}
+#scan.go{animation:scan 1.1s cubic-bezier(.45,0,.55,1) forwards}
+@keyframes scan{0%{opacity:1;transform:translateY(0)}90%{opacity:1}100%{opacity:0;transform:translateY(100vh)}}
+#dock{position:fixed;right:18px;bottom:18px;z-index:65;display:flex;gap:8px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px rgba(30,24,8,.18)}
+#dock.hint{animation:hint 1.6s ease 2.4s 2}
+@keyframes hint{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--mus) 40%,transparent)}}
+#dock button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 14.5px "Public Sans",sans-serif;cursor:pointer;white-space:nowrap}
+#dock button:hover,#dock button[aria-pressed=true],#dock button[aria-expanded=true]{background:var(--mus);color:var(--onmus)}
+.ic-red{width:18px;height:12px;display:inline-grid;gap:2px}.ic-red::before,.ic-red::after{content:"";background:currentColor;border-radius:1px}.ic-red::after{width:70%}
+.ic-st{width:18px;height:12px;position:relative;display:inline-block}.ic-st::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:currentColor}.ic-st::after{content:"";position:absolute;left:9px;top:1px;width:10px;height:10px;border-radius:50%;background:currentColor;transform:translateX(-50%);transition:left .3s}
+#dock[data-s="0"] .ic-st::after{left:3px}#dock[data-s="2"] .ic-st::after{left:15px}
+#stPop{position:fixed;right:18px;bottom:84px;z-index:66;width:min(340px,calc(100vw - 36px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 20px 50px rgba(30,24,8,.22)}
+#stPop b{font:800 18px Archivo,sans-serif;font-stretch:112%}#stPop p{font-size:14px;color:var(--soft);margin:6px 0 14px}
+#stR{width:100%;accent-color:var(--mus);height:28px}
+.stl{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.stl span{cursor:pointer}
+[data-steer].fade{opacity:0}
+[data-steer]{border-radius:6px;transition:opacity .25s,background-color .8s,box-shadow .8s}[data-steer].fresh{background-color:color-mix(in srgb,var(--mus) 22%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--mus) 22%,transparent);transition:none}
+#redSum{position:fixed;left:18px;bottom:18px;z-index:65;border:1px solid #3A3220;width:min(360px,calc(100vw - 36px));background:var(--bar);color:#F6E7B8;border-radius:14px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#redSum b{font:800 19px/1.2 Archivo,sans-serif;font-stretch:112%;display:block}
+#redSum p{font-size:13.5px;opacity:.85;margin:8px 0 12px}
+#redSum .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#redSum .tags span{font:600 12.5px "Public Sans",sans-serif;background:#2E2717;padding:4px 9px;border-radius:999px}
+#redSum .tags em{font-style:normal;color:var(--mus);margin-left:4px}
+#redSum button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--mus);color:var(--onmus);font:700 14px "Public Sans",sans-serif;cursor:pointer}
+@media(max-width:700px){#dock{right:50%;transform:translateX(50%);bottom:12px}#dock button{padding:0 12px;font-size:14px}#stPop{right:18px;bottom:76px}#redSum{left:18px;bottom:76px}footer{padding-bottom:84px}}
+</style>
+<div id="scan"></div>
+<div id="dock" class="hint" data-s="1" role="toolbar" aria-label="Page tools">
+ <button id="dRed" type="button" aria-pressed="false"><i class="ic-red"></i>Redact this page</button>
+ <button id="dSt" type="button" aria-expanded="false" aria-controls="stPop"><i class="ic-st"></i>Steer</button>
+</div>
+<div id="stPop" hidden>
+ <b>Steer this page</b>
+ <p>Like the GPT-2 demo, but for this page. Push each project's summary towards plain English or towards full technical detail.</p>
+ <input id="stR" type="range" min="0" max="2" step="1" value="1" aria-label="Technical depth" aria-valuetext="Default">
+ <div class="stl"><span data-v="0">Plain English</span><span data-v="1">Default</span><span data-v="2">Technical</span></div>
+</div>
+<div id="redSum" hidden role="status">
+ <b id="rsT"></b>
+ <div class="tags" id="rsTags"></div>
+ <p>Hover any black bar to see what kind of detail it hides. Like Parda, this ran entirely in your browser.</p>
+ <button id="rsBtn" type="button">Reveal the page</button>
+</div>
+<div id="pal" role="dialog" aria-modal="true" aria-label="Quick search"><div class="box"><input id="pq" type="text" placeholder="Search sections, projects and links" aria-label="Search" autocomplete="off"><ul id="pl" role="listbox"></ul></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+/* copy email */
+const copy=async v=>{try{await navigator.clipboard.writeText(v);toast('Email copied')}catch(e){toast(v)}};
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy)));
+
+/* scroll progress + active nav */
+const prog=$('#prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav.top a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['work','papers','path','skills','contact'].forEach(i=>navObs.observe(document.getElementById(i)));
+
+/* hero feature grid */
+const LAB={2793:'Visual perception verbs: see, saw, sight, behold',2707:'First-person "I" at a context boundary',1350:'Modal and conditional constructions: would, were I',816:'Farewell and departure context',2934:'Direct imperatives and refusals',1309:'Comparative "as" constructions',973:'Anaphoric parallel rhetorical structure',2708:'Adversative contrast: but, not...but'};
+const cv=$('#feat'),tip=$('#tip'),cx=cv.getContext('2d');let G=[],cols=0,rows=0,cs=0,mx=-1,my=-1;
+const ids=Object.keys(LAB).map(Number);
+function sizeGrid(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cs=Math.max(18,Math.round(r.width/18));cols=Math.floor(r.width/cs);rows=Math.floor(r.height/cs);
+ const n=cols*rows;G=Array.from({length:n},(_,i)=>({a:0,id:(i*733+97)%3072,lab:0}));
+ const picks=[7,23,41,58,77,95,118,139].map(p=>Math.floor(p/150*n)%n);picks.forEach((p,k)=>{G[p].id=ids[k];G[p].lab=1});draw()}
+function draw(){const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);const ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;
+ G.forEach((c,i)=>{const x=ox+(i%cols)*cs,y=oy+Math.floor(i/cols)*cs;cx.fillStyle=`rgba(23,20,12,${.08+c.a*.85})`;cx.fillRect(x+2,y+2,cs-4,cs-4);
+  if(c.lab){cx.strokeStyle='rgba(23,20,12,.9)';cx.lineWidth=2;cx.strokeRect(x+1,y+1,cs-2,cs-2)}})}
+let last=0;function tick(t){if(t-last>60){last=t;G.forEach(c=>{c.a*=.9});for(let k=0;k<3;k++){const c=G[Math.random()*G.length|0];if(c)c.a=Math.min(1,c.a+.5+Math.random()*.5)}
+ if(mx>=0){const r=cv.getBoundingClientRect(),ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;G.forEach((c,i)=>{const dx=ox+(i%cols+.5)*cs-mx,dy=oy+(Math.floor(i/cols)+.5)*cs-my,d=Math.hypot(dx,dy);if(d<cs*2.2)c.a=Math.max(c.a,1-d/(cs*2.4))})}draw()}requestAnimationFrame(tick)}
+const gridRO=new ResizeObserver(sizeGrid);gridRO.observe(cv);
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;const ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;const ci=Math.floor((mx-ox)/cs),ri=Math.floor((my-oy)/cs);const c=G[ri*cols+ci];
+ if(c&&ci>=0&&ci<cols){tip.textContent=c.lab?`Feature #${c.id}: ${LAB[c.id]}`:`Feature #${c.id}`;tip.style.left=Math.min(Math.max(mx,120),r.width-120)+'px';tip.style.top=my+'px';tip.style.opacity=1;cv.style.cursor=c.lab?'pointer':'crosshair'}else tip.style.opacity=0;if(RM)draw()});
+const LEX={2793:'see|seeing|saw|seen|look|looks|looked|view|visual|vision|show|shows|eye|eyes|sight|reveal|reveals|watch|image|imagery|photos?|photographed',2707:"I|I'm|my|me|myself",1350:"would|could|can|can't|may|might|should|if",816:'leave|leaves|left|never leave|exit|end|ends|goodbye',2934:"try|drag|hover|press|copy|write|open|read|select|see my work|don't|refusals?|refuse",1309:'as|than|better|faster|more|less|finer|sharper',973:'both|each|every|neither|either',2708:"but|yet|however|not|instead|though|doesn't|can't"};
+let probing=0;
+function unprobe(){$$('.act').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.body.normalize();probing=0;$('#gcap').textContent="Each cell is one feature of a sparse autoencoder; the outlined ones carry labels I found in GPT-2's layer 8. Click one to probe this page with it. Activations here are animated for illustration."}
+function probe(id){const was=probing;if(probing)unprobe();if(was===id)return;const re=new RegExp('\\b(?:'+LEX[id]+')\\b','gi');
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.parentElement.closest(SKIP+',header,h1,.act,code')&&re.test(n.data)?(re.lastIndex=0,1):(re.lastIndex=0,2)});const ns=[];while(w.nextNode())ns.push(w.currentNode);let k=0;
+ ns.forEach(n=>{const f=document.createDocumentFragment();let i=0,m;re.lastIndex=0;while(m=re.exec(n.data)){f.append(n.data.slice(i,m.index));const sp=document.createElement('span');sp.className='act';sp.textContent=m[0];f.append(sp);k++;i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)});
+ probing=id;$('#gcap').textContent=`Probing feature #${id} (${LAB[id].split(':')[0].toLowerCase()}): it fires on ${k} words across this page. Click the cell again or press Esc to clear.`;toast(`Feature #${id} fires on ${k} words. Scroll to see them.`)}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;const ci=Math.floor((e.clientX-r.left-ox)/cs),ri=Math.floor((e.clientY-r.top-oy)/cs);const c=G[ri*cols+ci];if(c&&c.lab&&ci>=0&&ci<cols)probe(c.id);else if(probing)unprobe()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&probing&&!pal.classList.contains('open'))unprobe()});
+cv.addEventListener('pointerleave',()=>{mx=my=-1;tip.style.opacity=0});
+if(!RM)requestAnimationFrame(tick);
+
+/* filters */
+$$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
+ $$('#work [data-c]').forEach(el=>el.hidden=!(f==='all'||el.dataset.c.split(' ').includes(f)));
+ const m=$('#minis');m.hidden=!$$('#minis .mini').some(x=>!x.hidden)}));
+
+/* Parda before/after */
+const ba=$('#ba'),baR=$('#baR');const setX=v=>ba.style.setProperty('--x',v+'%');
+baR.addEventListener('input',()=>setX(baR.value));
+$$('[data-doc]').forEach(b=>b.addEventListener('click',()=>{$$('[data-doc]').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=b.dataset.doc;$('#baA').src=`img/${d}_b.jpg`;$('#baB').src=`img/${d}_a.jpg`;baR.value=50;setX(50)}));
+
+/* CAUSE bars */
+const AB=[
+ {n:'Original answers, external set',v:.994,t:.943,base:1,d:'Grounded vs hallucinated answers the probe never saw in training or selection. The probe looks near-perfect.'},
+ {n:'Answer negated',v:.499,d:'A grounded answer against the same answer negated, wording otherwise identical (283 pairs). The probe is at chance: it cannot tell a claim from its opposite.'},
+ {n:'One entity or number swapped',v:.593,d:'One entity or number swapped to make an NLI-verified contradiction (87 pairs). Barely above chance.'},
+ {n:'Voice swapped',v:.850,t:.031,d:'Style changed, facts kept. A word-level TF-IDF classifier collapses from 0.943 to 0.031, but the SAE probe holds at 0.850: its signal is deeper than wording.'}];
+let tf=false;const abEl=$('#ab');
+abEl.innerHTML=AB.map((r,i)=>`<button class="row${r.base?' base':''}" data-i="${i}" type="button"><span class="nm">${r.n}</span><span class="tr"><span class="chance"></span><span class="fl" data-w="${r.v*100}">${r.v.toFixed(3)}</span>${r.t!=null?`<span class="fl alt" data-w="${r.t*100}"></span>`:''}</span></button>`).join('');
+const abShow=i=>{$$('#ab .row').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));$('#abInfo').innerHTML=AB[i].d+(i===1?'<br><span class="verdict">Verdict: CONFOUNDED</span>':'')};
+$$('#ab .row').forEach(b=>b.addEventListener('click',()=>abShow(+b.dataset.i)));abShow(1);
+$('#abTf').addEventListener('click',e=>{tf=!tf;e.currentTarget.setAttribute('aria-pressed',tf);$$('#ab .fl.alt').forEach(x=>x.style.width=tf?x.dataset.w+'%':'0');if(tf)toast('Blue: TF-IDF word classifier');abShow(tf?3:1)});
+
+/* steering */
+const ST=[
+ {p:'The soldier walked into the hall and',b:'found me laying on my back in a sling while he was being used, but my blood drained from my body…',s:'stared through binoculars at four men, clearly confused. It was only after seeing what they were doing with the man — their faces, their eyes.',w:['stared','binoculars','seeing','faces','eyes']},
+ {p:'She opened the door and',b:'smiled, the same way she did when she had seen her former lover come down. The air of happiness…',s:'stood before her husband as his face slowly sank to the floor, his eyes drifting the rest of the room…',w:['eyes drifting']},
+ {p:'He stood at the top of the hill and',b:'just before his mouth was to close, looked up at the sky, the rain pouring down…',s:"smiled, the light of a candle in his right eye. He didn't do an allusion to anything he wanted…",w:['light','eye']},
+ {p:'The general gave the order and',b:'the men were ordered upon him with a fine fine; a person of rank had to pay a fine…',s:'the students came towards it. He also looked into it. "H-how so. So in reality, is there any difference…"',w:['looked']}];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#spr').innerHTML=ST.map((s,i)=>`<button type="button" aria-pressed="${i===0}" data-s="${i}">Prompt ${i+1}</button>`).join('');
+const stShow=i=>{const s=ST[i];$('#sp').textContent='“'+s.p+' …”';$('#sb').textContent=s.b;let h=esc(s.s);s.w.forEach(w=>{h=h.replace(new RegExp('\\b('+w+')\\b','i'),'<mark>$1</mark>')});$('#ss').innerHTML=h;$$('#spr button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i))};
+$$('#spr button').forEach(b=>b.addEventListener('click',()=>stShow(+b.dataset.s)));stShow(0);
+
+/* bars grow when visible */
+const barObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fl:not(.alt)').forEach(f=>f.style.width=f.dataset.w+'%');barObs.unobserve(e.target)}}),{threshold:.3});
+[abEl,$('#fun')].forEach(x=>barObs.observe(x));
+
+/* ECG */
+const ec=$('#ecg'),ex=ec.getContext('2d');let eT=0,eVis=false;
+const ecgV=t=>{const p=t%1;const g=(m,s,a)=>a*Math.exp(-((p-m)**2)/(2*s*s));return g(.2,.025,.12)-g(.36,.01,.12)+g(.4,.012,1)-g(.44,.012,.25)+g(.65,.05,.25)};
+function ecgDraw(){const r=ec.getBoundingClientRect(),d=devicePixelRatio||1;if(ec.width!==Math.round(r.width*d)){ec.width=r.width*d;ec.height=r.height*d}ex.setTransform(d,0,0,d,0,0);
+ const W=r.width,H=r.height,per=W/3.2;const ink=getComputedStyle(ec).color||'#1D1A12';
+ ex.clearRect(0,0,W,H);
+ for(let k=-1;k<5;k++){const xp=(k+.4)*per-(eT*per)%per;const gr=ex.createLinearGradient(xp-per*.18,0,xp+per*.18,0);gr.addColorStop(0,'rgba(217,181,38,0)');gr.addColorStop(.5,'rgba(217,181,38,.5)');gr.addColorStop(1,'rgba(217,181,38,0)');ex.fillStyle=gr;ex.fillRect(xp-per*.18,0,per*.36,H)}
+ ex.beginPath();for(let x=0;x<=W;x+=1.5){const v=ecgV(x/per+eT);const y=H*.68-v*H*.55;x?ex.lineTo(x,y):ex.moveTo(x,y)}ex.strokeStyle=ink;ex.lineWidth=2;ex.stroke()}
+const ecgRO=new ResizeObserver(ecgDraw);ecgRO.observe(ec);
+const ecgObs=new IntersectionObserver(es=>{eVis=es[0].isIntersecting});ecgObs.observe(ec);
+function ecgLoop(){if(eVis){eT+=.006;ecgDraw()}requestAnimationFrame(ecgLoop)}if(!RM)requestAnimationFrame(ecgLoop);
+
+/* super-resolution illustration */
+const sr=$('#sr'),sx=sr.getContext('2d');let res=10,srT=0,srBase=null;
+function noise(x,y){const s=Math.sin(x*12.9898+y*78.233)*43758.5453;return s-Math.floor(s)}
+function smooth(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const a=noise(xi,yi),b=noise(xi+1,yi),c=noise(xi,yi+1),d=noise(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function land(W,H){const im=new ImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const nx=x/W*8,ny=y/H*5;let h=smooth(nx,ny)*.6+smooth(nx*2.3,ny*2.3)*.3+smooth(nx*5,ny*5)*.1;
+ const river=Math.abs(y/H-.5-.18*Math.sin(x/W*5.5));const road=Math.abs(x/W-.68+.1*(y/H))<.006||Math.abs(y/H-.22)<.005;const field=((Math.floor(nx*2.2)+Math.floor(ny*2.6))%3);
+ let c;if(river<.025)c=[48,86,120];else if(road)c=[205,196,170];else if(h>.62)c=[54,84,40];else if(field===0)c=[168,150,70];else if(field===1)c=[110,132,58];else c=[140,120,80];
+ const k=.85+h*.3;const i=(y*W+x)*4;im.data[i]=c[0]*k;im.data[i+1]=c[1]*k;im.data[i+2]=c[2]*k;im.data[i+3]=255}return im}
+function srDraw(){const r=sr.getBoundingClientRect();const W=Math.round(r.width),H=Math.round(r.height);if(!W)return;
+ if(!srBase||srBase.width!==W){srBase=document.createElement('canvas');srBase.width=W;srBase.height=H;srBase.getContext('2d').putImageData(land(W,H),0,0)}
+ sr.width=W;sr.height=H;const f=res===10?Math.max(4,Math.round(W/64)):Math.max(1,Math.round(W/320));const tw=Math.ceil(W/f),th=Math.ceil(H/f);const t=document.createElement('canvas');t.width=tw;t.height=th;const tc=t.getContext('2d');tc.imageSmoothingEnabled=true;tc.drawImage(srBase,0,0,tw,th);sx.imageSmoothingEnabled=false;sx.drawImage(t,0,0,tw,th,0,0,tw*f,th*f)}
+const srRO=new ResizeObserver(()=>{srBase=null;srDraw()});srRO.observe(sr);
+$$('[data-r]').forEach(b=>b.addEventListener('click',()=>{res=+b.dataset.r;$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));srDraw()}));
+
+/* skills */
+const SK=[['Machine learning',['PyTorch','Hugging Face Transformers','GLiNER','Ultralytics YOLO','OCR: Tesseract, EasyOCR','Synthetic data','Benchmark design']],
+ ['Interpretability',['TransformerLens','SAELens','Gemma Scope','Activation patching','Steering','Concept erasure']],
+ ['Engineering and deployment',['ONNX Runtime Web','WebGPU','Quantization','GitHub Actions CI','Golden-file parity testing','Git','Flask']],
+ ['Data science and analytics',['Power BI','DAX','Power Query','SQL: MySQL, SQLite','Pandas','NumPy','scikit-learn','Matplotlib','Statistical analysis']],
+ ['Languages',['Python','TypeScript','Java','C','C++']]];
+$('#sk').innerHTML=SK.map(([h,l])=>`<div><h3>${h}</h3><div class="stack">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+/* steer the page */
+const STEER={
+ hero:['I build AI tools that work, and then test whether they work for the right reasons.',null,'I build ML systems end to end, from synthetic data to WebGPU inference, and audit their representations with sparse autoencoders, steering and concept erasure.'],
+ parda:['Parda blacks out private details in Indian documents before you share them: Aadhaar and PAN numbers, phone numbers, names, addresses, faces and signatures. It reads English, Hindi and Kannada, and it runs entirely on your own device, so your documents are never uploaded anywhere.',null,'Two OCR engines (Tesseract and EasyOCR) are searched separately. A fine-tuned multilingual GLiNER with 18 labels and regex-plus-checksum ID rules tag PII spans, which are mapped back to word boxes and merged so no gaps leak between words. A YOLO11n detector covers faces, signatures, QR codes and stamps (mAP50 1.000). Everything ships as ONNX models under ONNX Runtime Web and WebGPU, with no server.'],
+ cause:['A tool for catching made-up medical answers looked almost perfect, so I tested whether it actually checks facts. It doesn\'t: flip an answer to say the opposite and it can\'t tell the difference. It learned a pattern in how the test data was written, not what is true.',null,'A logistic probe on Gemma Scope residual SAE features (layer 12, 16k latents) reaches AUROC 0.993 under question-grouped CV and 0.994 on an external set. CAUSE combines conditional V-information over surface baselines, exact logit-gap attribution, NLI-verified counterfactual twins, and mean-ablation and LEACE-style erasure against random nulls. Negation twins score 0.499 and entity swaps 0.593; the control-calibrated verdict is CONFOUNDED.'],
+ gpt2:['Language models store ideas in a tangle that is hard to read. I trained a tool that untangles one layer of GPT-2 into thousands of separate concepts, named the clearest ones, then turned them up and down to change what the model writes, proving they really drive its behaviour.',null,'An SAE (768 to 3,072 latents, ReLU encoder, L1 coefficient 3e-2, unit-norm decoder columns) trained on GPT-2 Small\'s layer-8 residual stream reaches 96.4% explained variance, mean L0 of 52 and 17% dead latents. Adding a feature\'s decoder direction to the residual stream at coefficient 0.3 drives on-concept generation; outputs degrade from 0.6 upwards.'],
+ tender:['Every government contract award in India is published online, but the data is huge and messy. I cleaned 15 years of it into one reliable table, and I\'m building a dashboard that flags contracts where competition looks suspiciously weak, such as tenders with only one bidder.',null,'Six Python scripts merge two crawls of the CPPP (13 GB, 4.9M award rows), remove 1.45M duplicates and validate 3.47M distinct awards from 2011 to 2026. The Power BI model uses Power Query and a star schema, with DAX measures for single-bid rate, supplier concentration and short bidding windows.'],
+ bhf:['Can a computer tell how excited or calm someone feels from their brain waves and heartbeat? I built and trained a model that reads both signals together, tested it fairly on people it had never seen, and co-wrote the paper about it.',null,'DBCMA is a dual-branch cross-modal attention network over raw EEG and ECG from DREAMER (23 subjects). I implemented and trained it, ran subject-independent 5-fold cross-validation and analysed its attention maps. The work was co-authored into an IEEE DELCON 2026 paper.'],
+ sr:['Free satellite photos are too blurry to see small things on the ground. Our team built an AI that makes them five times sharper, and it came out ahead on most measures of a European Space Agency benchmark.',null,'SYNAPSE-SR performs 5x super-resolution of Sentinel-2 imagery (10 m to 2 m ground sampling distance), pairing a physics-based baseline with a Mamba-based network. I contributed architectural refinements and sourced training and evaluation data; it led 5 of 7 metrics on ESA\'s opensr-test across 178 scenes.']};
+$$('[data-steer]').forEach(el=>STEER[el.dataset.steer][1]=el.textContent);
+const dock=$('#dock'),stPop=$('#stPop'),stR=$('#stR'),dSt=$('#dSt');const STN=['Plain English','Default','Technical'];
+function steer(v){v=+v;stR.value=v;stR.setAttribute('aria-valuetext',STN[v]);dock.dataset.s=v;
+ $$('[data-steer]').forEach(el=>{const t=STEER[el.dataset.steer][v];if(el.textContent===t)return;el.classList.add('fade');
+  setTimeout(()=>{el.textContent=t;if(redOn){wrapPII(el);el.querySelectorAll('.pii').forEach(x=>x.classList.add('on'))}el.classList.remove('fade');if(v!==1){el.classList.add('fresh');setTimeout(()=>el.classList.remove('fresh'),1400)}},RM?0:250)})}
+stR.addEventListener('input',()=>steer(stR.value));
+$$('.stl span').forEach(x=>x.addEventListener('click',()=>steer(x.dataset.v)));
+const stOpen=o=>{stPop.hidden=!o;dSt.setAttribute('aria-expanded',o);dock.classList.remove('hint');if(o)stR.focus()};
+dSt.addEventListener('click',()=>stOpen(stPop.hidden));
+addEventListener('click',e=>{if(!stPop.hidden&&!stPop.contains(e.target)&&!dSt.contains(e.target))stOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!stPop.hidden)stOpen(false)});
+
+/* redact the page */
+const PII=[['Email',/[\w.+-]+@[\w-]+\.[\w.]+/],['Person',/\b(?:Chetan Jagannatha|Dr\. Rashmi S|Chetan|Jagannatha)\b/],['Organisation',/\b(?:RV University|Innerverse Private Ltd|CMR Engineering College|BITS Pilani)\b/],['Place',/\b(?:Bengaluru|Hyderabad|Rajasthan)\b/],['Date',/\b(?:\d{1,2} (?:November|December) 20\d\d|\d{1,2} Dec 20\d\d|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20\d\d)\b/]];
+const PRE=new RegExp(PII.map(([,r])=>'('+r.source+')').join('|'),'g');
+const SKIP='script,style,canvas,#pal,#dock,#stPop,#redSum,#tip,button,input,textarea,.pii';
+function wrapPII(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.parentElement.closest(SKIP)&&PRE.test(n.data)?(PRE.lastIndex=0,1):(PRE.lastIndex=0,2)});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const f=document.createDocumentFragment();let i=0,m;PRE.lastIndex=0;while(m=PRE.exec(n.data)){f.append(n.data.slice(i,m.index));const k=m.slice(1).findIndex(Boolean);const sp=document.createElement('span');sp.className='pii';sp.dataset.t=PII[k][0];sp.textContent=m[0];f.append(sp);i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)})}
+let redOn=false,wrapped=false;const dRed=$('#dRed'),rs=$('#redSum');
+function redact(on){redOn=on;dRed.setAttribute('aria-pressed',on);dock.classList.remove('hint');
+ if(on){if(!wrapped){wrapPII(document.body);wrapped=true}const all=$$('.pii');const sc=$('#scan');sc.classList.remove('go');void sc.offsetWidth;if(!RM)sc.classList.add('go');
+  all.forEach(x=>{const t=x.getBoundingClientRect().top;const d=RM||t<0||t>innerHeight?0:t/innerHeight*1000;setTimeout(()=>redOn&&x.classList.add('on'),d)});
+  const c={};all.forEach(x=>c[x.dataset.t]=(c[x.dataset.t]||0)+1);$('#rsT').textContent=`Parda redacted ${all.length} details on this page`;
+  $('#rsTags').innerHTML=Object.entries(c).map(([k,v])=>`<span>${k}<em>${v}</em></span>`).join('');setTimeout(()=>{if(redOn)rs.hidden=false},RM?0:1100)}
+ else{$$('.pii.on').forEach(x=>x.classList.remove('on'));rs.hidden=true}}
+dRed.addEventListener('click',()=>redact(!redOn));$('#rsBtn').addEventListener('click',()=>{redact(false);toast('Page revealed')});
+
+/* command palette */
+const CMD=[['About','Section','#about'],['Experience','Section','#experience'],['Innerverse Private Ltd internship','Experience','#experience'],['Projects and research','Section','#work'],['Parda: PII redaction','Project','#work'],['CAUSE hallucination audit','Project','#work'],['GPT-2 feature steering','Project','#work'],['TenderGraph India','Project','#work'],['Brain-Heart Fusion','Project','#work'],['SYNAPSE-SR','Project','#work'],['Publications','Section','#papers'],['Timeline','Section','#path'],['Skills and education','Section','#skills'],['Contact','Section','#contact'],
+ ['Parda live demo','Link','https://chetanjagan.github.io/Parda/'],['Parda source code','Link','https://github.com/chetanjagan/Parda'],['GPT-2 steering demo','Link','https://huggingface.co/spaces/chetan-0804/gpt2-feature-steering'],['GPT-2 SAE code','Link','https://github.com/chetanjagan/llm-sae-interpretability'],['CAUSE audit code','Link','https://github.com/chetanjagan/gemma-mechanistic-audit'],['ICIIET 2025 paper (DOI)','Link','https://doi.org/10.1109/ICIIET65921.2025.11379308'],['GitHub profile','Link','https://github.com/chetanjagan'],['LinkedIn profile','Link','https://linkedin.com/in/chetanj0804'],['Copy email address','Action','copy'],['Redact this page with Parda','Action','redact'],['Steer page: plain English','Action','steer0'],['Steer page: technical detail','Action','steer2'],['Steer page: default','Action','steer1'],...Object.entries(LAB).map(([id,l])=>['Probe: '+l.split(':')[0].toLowerCase(),'Feature #'+id,'probe'+id])];
+const pal=$('#pal'),pq=$('#pq'),pl=$('#pl');let sel=0,cur=[];
+const scrollProj=n=>{const a=$$('#work .proj h3, #work .mini h3').find(h=>h.textContent.toLowerCase().includes(n.split(/[:\s]/)[0].toLowerCase()));return a?a.closest('.proj,.mini'):null};
+function render(){const q=pq.value.toLowerCase().trim();cur=CMD.filter(c=>!q||c[0].toLowerCase().includes(q)||c[1].toLowerCase().includes(q));if(q)cur.sort((a,b)=>b[0].toLowerCase().startsWith(q)-a[0].toLowerCase().startsWith(q));sel=Math.min(sel,Math.max(0,cur.length-1));
+ pl.innerHTML=cur.length?cur.map((c,i)=>`<li role="option" data-i="${i}" class="${i===sel?'on':''}" aria-selected="${i===sel}"><span>${c[0]}</span><small>${c[1]}</small></li>`).join(''):'<li>No matches. Try "Parda" or "paper".</li>'}
+function openPal(){pal.classList.add('open');pq.value='';sel=0;render();setTimeout(()=>pq.focus(),10)}
+function closePal(){pal.classList.remove('open');$('#kbtn').focus()}
+function run(c){if(!c)return;closePal();if(c[2]==='copy')return copy('chethanjagannathabtech24@rvu.edu.in');if(c[2]==='redact')return redact(!redOn);if(c[2].startsWith('steer'))return steer(c[2].slice(5));if(c[2].startsWith('probe')){probe(+c[2].slice(5));return scrollTo({top:0,behavior:RM?'auto':'smooth'})}if(c[2].startsWith('http')){const a=document.createElement('a');a.href=c[2];a.target='_blank';a.rel='noopener';a.click();return}
+ let t=c[1]==='Project'?scrollProj(c[0]):null;if(t){$$('.chip')[0].click();t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}else document.querySelector(c[2]).scrollIntoView({behavior:RM?'auto':'smooth'})}
+$('#kbtn').addEventListener('click',openPal);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closePal():openPal()}else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openPal()}});
+pq.addEventListener('input',()=>{sel=0;render()});
+pq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur.length-1);render();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);render();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();run(cur[sel])}else if(e.key==='Escape')closePal()});
+pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)run(cur[+li.dataset.i])});
+pal.addEventListener('click',e=>{if(e.target===pal)closePal()});
+if(/Mac|iPhone|iPad/.test(navigator.platform))$('#kbtn kbd').textContent='⌘K';
+}
+</script>
+</body>
+</html>
