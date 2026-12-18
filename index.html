@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://chetanjagan.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FBEC5D'/%3E%3Crect x='6' y='10' width='20' height='5' rx='1' fill='%231D1A12'/%3E%3Crect x='6' y='18' width='13' height='5' rx='1' fill='%231D1A12'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -69,10 +70,14 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .hero{background:var(--field);color:var(--onmus);position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(40px,7vw,88px)}
 .hero h1{font-size:clamp(42px,6.2vw,86px);font-weight:900;font-stretch:112%;line-height:.95;letter-spacing:-.02em}
-.hero h1>span{display:block;position:relative;width:fit-content}
-.hero h1>span::after{content:"";position:absolute;inset:6% -2% 4% -1%;background:var(--bar);transform-origin:right;animation:unredact .9s cubic-bezier(.7,0,.2,1) forwards}
-.hero h1>span:nth-child(2)::after{animation-delay:.18s}
-@keyframes unredact{to{transform:scaleX(0)}}
+.hero h1>span{display:block;width:fit-content}
+.ch{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+.js .hero h1 .ch{opacity:0;transform:translateY(.6em) rotate(7deg) scale(.9);filter:blur(10px);animation:chIn 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*40ms + 120ms)}
+.js .hi{opacity:0;transform:translateY(20px);animation:hiIn 1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d)}
+.ph:hover{transform:rotate(-3deg) scale(1.04)}.ph{transition:transform .4s cubic-bezier(.16,1,.3,1)}}
+@keyframes chIn{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes hiIn{to{opacity:1;transform:none}}
 .ph{position:relative;margin:0 0 26px;width:clamp(104px,11vw,148px);aspect-ratio:4/5;border-radius:16px;overflow:visible;box-shadow:8px 8px 0 #17140C;animation:phin .7s cubic-bezier(.2,.7,.2,1) both}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px;border:3px solid #17140C}
 .ph .face{position:absolute;left:23%;top:6%;width:54%;height:62%;border-radius:4px}
@@ -93,10 +98,10 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
  <div class="wrap">
   <div>
    <figure class="ph"><img src="photo.jpg" width="480" height="600" alt="Portrait of Chetan Jagannatha"><span class="pii face" data-t="Face"></span></figure>
-   <h1><span>Chetan</span><span>Jagannatha</span></h1>
-   <p class="lede" data-steer="hero">I build machine-learning systems end to end, then check whether they learned what we think they learned.</p>
-   <p class="sub">Currently an AI Product Intern at Innerverse Private Ltd. Third-year B.Tech in Computer Science (Data Science) at RV University, Bengaluru, with a CGPA of 9.19. My research is in sparse-autoencoder interpretability and AI safety; my engineering ships models that run entirely in the browser.</p>
-   <div class="cta">
+   <h1 aria-label="Chetan Jagannatha"><span data-w="Chetan"><span class="ch" style="--i:0" aria-hidden="true">C</span><span class="ch" style="--i:1" aria-hidden="true">h</span><span class="ch" style="--i:2" aria-hidden="true">e</span><span class="ch" style="--i:3" aria-hidden="true">t</span><span class="ch" style="--i:4" aria-hidden="true">a</span><span class="ch" style="--i:5" aria-hidden="true">n</span></span><span data-w="Jagannatha"><span class="ch" style="--i:6" aria-hidden="true">J</span><span class="ch" style="--i:7" aria-hidden="true">a</span><span class="ch" style="--i:8" aria-hidden="true">g</span><span class="ch" style="--i:9" aria-hidden="true">a</span><span class="ch" style="--i:10" aria-hidden="true">n</span><span class="ch" style="--i:11" aria-hidden="true">n</span><span class="ch" style="--i:12" aria-hidden="true">a</span><span class="ch" style="--i:13" aria-hidden="true">t</span><span class="ch" style="--i:14" aria-hidden="true">h</span><span class="ch" style="--i:15" aria-hidden="true">a</span></span></h1>
+   <p class="lede hi" style="--d:.75s" data-steer="hero">I build machine-learning systems end to end, then check whether they learned what we think they learned.</p>
+   <p class="sub hi" style="--d:.9s">Currently an AI Product Intern at Innerverse Private Ltd. Third-year B.Tech in Computer Science (Data Science) at RV University, Bengaluru, with a CGPA of 9.19. My research is in sparse-autoencoder interpretability and AI safety; my engineering ships models that run entirely in the browser.</p>
+   <div class="cta hi" style="--d:1.05s">
     <a class="btn fill" href="#work">See my work</a>
     <a class="btn" href="https://github.com/chetanjagan" target="_blank" rel="noopener">GitHub</a>
     <a class="btn" href="https://linkedin.com/in/chetanj0804" target="_blank" rel="noopener">LinkedIn</a>
@@ -104,8 +109,8 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
    </div>
   </div>
   <div>
-   <div class="gridbox"><canvas id="feat" aria-label="Animated grid of sparse-autoencoder features; hover a cell to see its label"></canvas><div id="tip" role="status"></div></div>
-   <p class="gridcap" id="gcap">Each cell is one feature of a sparse autoencoder; the outlined ones carry labels I found in GPT-2's layer 8. Click one to probe this page with it. Activations here are animated for illustration.</p>
+   <div class="gridbox hi" style="--d:.35s"><canvas id="feat" aria-label="Animated grid of sparse-autoencoder features; hover a cell to see its label"></canvas><div id="tip" role="status"></div></div>
+   <p class="gridcap hi" style="--d:1.1s" id="gcap">Each cell is one feature of a sparse autoencoder; the outlined ones carry labels I found in GPT-2's layer 8. Click one to probe this page with it; click any other cell to send a pulse through the grid. Activations here are animated for illustration.</p>
   </div>
  </div>
 </section>
@@ -114,7 +119,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .figs{border-bottom:1px solid var(--line);padding:clamp(28px,4vw,44px) 0}
 .figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .fig{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
-.fig:hover{background:var(--panel);border-color:var(--mus)}
+.fig:hover{background-color:var(--panel);border-color:var(--mus)}
 .fig .ft{font:700 14px "Public Sans",sans-serif;color:var(--deep)}
 .fig b{font:850 clamp(28px,3vw,38px)/1 Archivo,sans-serif;font-stretch:115%}
 .fig .fd{font-size:15px;line-height:1.5;color:var(--soft);flex:1}
@@ -148,7 +153,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
  <div class="wrap">
   <a class="fig" href="#p-parda">
    <span class="ft">Parda</span>
-   <b>97 in 100</b>
+   <b><span class="cu">97</span> in 100</b>
    <span class="fd">documents come out with every private detail hidden. An off-the-shelf model manages about half.</span>
    <div class="mb"><span>Parda</span><i style="--w:97.2%"></i><em>97.2%</em></div>
    <div class="mb o"><span>Off-the-shelf</span><i style="--w:51.3%"></i><em>51.3%</em></div>
@@ -156,7 +161,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
   </a>
   <a class="fig" href="#p-cause">
    <span class="ft">CAUSE audit</span>
-   <b>0.99 to a coin toss</b>
+   <b><span class="cu">0.99</span> to a coin toss</b>
    <span class="fd">A medical hallucination detector looked near-perfect. Flip each answer to say the opposite and it can no longer tell them apart. The dashed line is a coin toss.</span>
    <div class="mb coin"><span>As tested</span><i style="--w:99.4%"></i><em>0.99</em></div>
    <div class="mb coin"><span>Answers flipped</span><i style="--w:49.9%"></i><em>0.50</em></div>
@@ -164,7 +169,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
   </a>
   <a class="fig" href="#p-tender">
    <span class="ft">TenderGraph India</span>
-   <b>3.47 million</b>
+   <b><span class="cu">3.47</span> million</b>
    <span class="fd">government contracts cleaned and cross-checked from 15 years of public records, to spot tenders with suspiciously little competition.</span>
    <div class="mb o"><span>Raw rows</span><i style="--w:100%"></i><em>4.9M</em></div>
    <div class="mb"><span>Clean awards</span><i style="--w:70.8%"></i><em>3.47M</em></div>
@@ -172,7 +177,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
   </a>
   <a class="fig" href="#papers">
    <span class="ft">Research</span>
-   <b>3 IEEE papers</b>
+   <b><span class="cu">3</span> IEEE papers</b>
    <span class="fd">presented at conferences in two years, one of them winning Best Paper.</span>
    <div class="pp"><span class="w">ICIIET 2025, Best Paper</span><span>RICE 2026</span><span>DELCON 2026</span></div>
    <span class="go">See publications</span>
@@ -539,6 +544,17 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 </section>
 
 <style>
+.tick{background:light-dark(#17140C,var(--field));color:light-dark(#F6E7B8,#1D1A12);overflow:hidden;padding:20px 0}
+.tick .tt{display:flex;width:max-content;animation:tick 50s linear infinite}
+.tick:hover .tt{animation-play-state:paused}
+.tick span{display:flex;align-items:center;gap:26px;padding-right:26px;font:800 clamp(18px,2.3vw,28px)/1.1 Archivo,sans-serif;font-stretch:118%;white-space:nowrap}
+.tick span:nth-child(even){color:transparent;-webkit-text-stroke:1.3px light-dark(#F6E7B8,#1D1A12)}
+.tick span::after{content:"";width:12px;height:12px;border-radius:2px;background:light-dark(var(--mus),#1D1A12);flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div class="tt" id="tick"></div></div>
+
+<style>
 #contact{background:var(--field);color:var(--onmus);padding:clamp(56px,9vw,110px) 0}
 #contact h2{font-size:clamp(36px,6vw,72px);font-stretch:125%;font-weight:900;max-width:16ch}
 #contact p{font-size:19px;max-width:48ch;margin:20px 0 28px}
@@ -623,6 +639,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <p>Hover any black bar to see what kind of detail it hides. Like Parda, this ran entirely in your browser.</p>
  <button id="rsBtn" type="button">Reveal the page</button>
 </div>
+<style>
+.glow{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,-300%),color-mix(in srgb,var(--mus) 17%,transparent),transparent 65%)}
+.tl::after{content:"";position:absolute;left:7.5em;top:6px;width:2px;height:calc((100% - 12px)*var(--p,1));background:var(--mus)}
+.js .tl li::before{background:var(--line);transition:background .4s,transform .4s,box-shadow .4s}
+.js .tl li.on::before{background:var(--mus);transform:scale(1.3);box-shadow:0 0 0 6px color-mix(in srgb,var(--mus) 28%,transparent)}
+@media(max-width:560px){.tl::after{left:6px}}
+@media(prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1) var(--d,0s),transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s),background-color .2s,border-color .2s}
+.rv.in{opacity:1;transform:none}
+.rv-h{clip-path:inset(-10% -5% 100% -5%);transform:translateY(.4em);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+.rv-h.in{clip-path:inset(-10% -5% -25% -5%);transform:none}
+.fig.rv .mb i::after{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.16,1,.3,1) calc(var(--d,0s) + .35s)}
+.fig.rv.in .mb i::after{transform:none}
+.pop{animation:popIn .6s cubic-bezier(.16,1,.3,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(18px)}}
+}
+</style>
 <div id="pal" role="dialog" aria-modal="true" aria-label="Quick search"><div class="box"><input id="pq" type="text" placeholder="Search sections, projects and links" aria-label="Search" autocomplete="off"><ul id="pl" role="listbox"></ul></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -652,19 +685,20 @@ function sizeGrid(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.
 function draw(){const r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);const ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;
  G.forEach((c,i)=>{const x=ox+(i%cols)*cs,y=oy+Math.floor(i/cols)*cs;cx.fillStyle=`rgba(23,20,12,${.08+c.a*.85})`;cx.fillRect(x+2,y+2,cs-4,cs-4);
   if(c.lab){cx.strokeStyle='rgba(23,20,12,.9)';cx.lineWidth=2;cx.strokeRect(x+1,y+1,cs-2,cs-2)}})}
-let last=0;function tick(t){if(t-last>60){last=t;G.forEach(c=>{c.a*=.9});for(let k=0;k<3;k++){const c=G[Math.random()*G.length|0];if(c)c.a=Math.min(1,c.a+.5+Math.random()*.5)}
+const W0=performance.now();let RP=[];
+let last=0;function tick(t){if(t-last>60){last=t;G.forEach(c=>{c.a*=.9});const bt=(t-W0)/1000;if(bt<2.4){const L=cols+rows;G.forEach((c,i)=>{const k=1-Math.abs(((i%cols)+Math.floor(i/cols))/L-bt/1.7)*7;if(k>0)c.a=Math.max(c.a,k)})}RP=RP.filter(r=>t-r.t<1500);RP.forEach(r=>{const rad=(t-r.t)/1000*cols*.85,f=1-(t-r.t)/1500;G.forEach((c,i)=>{const k=1-Math.abs(Math.hypot(i%cols-r.x,Math.floor(i/cols)-r.y)-rad)*.9;if(k>0)c.a=Math.max(c.a,k*f)})});for(let k=0;k<3;k++){const c=G[Math.random()*G.length|0];if(c)c.a=Math.min(1,c.a+.5+Math.random()*.5)}
  if(mx>=0){const r=cv.getBoundingClientRect(),ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;G.forEach((c,i)=>{const dx=ox+(i%cols+.5)*cs-mx,dy=oy+(Math.floor(i/cols)+.5)*cs-my,d=Math.hypot(dx,dy);if(d<cs*2.2)c.a=Math.max(c.a,1-d/(cs*2.4))})}draw()}requestAnimationFrame(tick)}
 const gridRO=new ResizeObserver(sizeGrid);gridRO.observe(cv);
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;const ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;const ci=Math.floor((mx-ox)/cs),ri=Math.floor((my-oy)/cs);const c=G[ri*cols+ci];
  if(c&&ci>=0&&ci<cols){tip.textContent=c.lab?`Feature #${c.id}: ${LAB[c.id]}`:`Feature #${c.id}`;tip.style.left=Math.min(Math.max(mx,120),r.width-120)+'px';tip.style.top=my+'px';tip.style.opacity=1;cv.style.cursor=c.lab?'pointer':'crosshair'}else tip.style.opacity=0;if(RM)draw()});
 const LEX={2793:'see|seeing|saw|seen|look|looks|looked|view|visual|vision|show|shows|eye|eyes|sight|reveal|reveals|watch|image|imagery|photos?|photographed',2707:"I|I'm|my|me|myself",1350:"would|could|can|can't|may|might|should|if",816:'leave|leaves|left|never leave|exit|end|ends|goodbye',2934:"try|drag|hover|press|copy|write|open|read|select|see my work|don't|refusals?|refuse",1309:'as|than|better|faster|more|less|finer|sharper',973:'both|each|every|neither|either',2708:"but|yet|however|not|instead|though|doesn't|can't"};
 let probing=0;
-function unprobe(){$$('.act').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.body.normalize();probing=0;$('#gcap').textContent="Each cell is one feature of a sparse autoencoder; the outlined ones carry labels I found in GPT-2's layer 8. Click one to probe this page with it. Activations here are animated for illustration."}
+function unprobe(){$$('.act').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));document.body.normalize();probing=0;$('#gcap').textContent="Each cell is one feature of a sparse autoencoder; the outlined ones carry labels I found in GPT-2's layer 8. Click one to probe this page with it; click any other cell to send a pulse through the grid. Activations here are animated for illustration."}
 function probe(id){const was=probing;if(probing)unprobe();if(was===id)return;const re=new RegExp('\\b(?:'+LEX[id]+')\\b','gi');
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.parentElement.closest(SKIP+',header,h1,.act,code')&&re.test(n.data)?(re.lastIndex=0,1):(re.lastIndex=0,2)});const ns=[];while(w.nextNode())ns.push(w.currentNode);let k=0;
  ns.forEach(n=>{const f=document.createDocumentFragment();let i=0,m;re.lastIndex=0;while(m=re.exec(n.data)){f.append(n.data.slice(i,m.index));const sp=document.createElement('span');sp.className='act';sp.textContent=m[0];f.append(sp);k++;i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)});
  probing=id;$('#gcap').textContent=`Probing feature #${id} (${LAB[id].split(':')[0].toLowerCase()}): it fires on ${k} words across this page. Click the cell again or press Esc to clear.`;toast(`Feature #${id} fires on ${k} words. Scroll to see them.`)}
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;const ci=Math.floor((e.clientX-r.left-ox)/cs),ri=Math.floor((e.clientY-r.top-oy)/cs);const c=G[ri*cols+ci];if(c&&c.lab&&ci>=0&&ci<cols)probe(c.id);else if(probing)unprobe()});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),ox=(r.width-cols*cs)/2,oy=(r.height-rows*cs)/2;const ci=Math.floor((e.clientX-r.left-ox)/cs),ri=Math.floor((e.clientY-r.top-oy)/cs);const c=G[ri*cols+ci];if(c&&c.lab&&ci>=0&&ci<cols)probe(c.id);else{if(probing)unprobe();if(c&&ci>=0&&ci<cols&&!RM)RP.push({x:ci,y:ri,t:performance.now()})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&probing&&!pal.classList.contains('open'))unprobe()});
 cv.addEventListener('pointerleave',()=>{mx=my=-1;tip.style.opacity=0});
 if(!RM)requestAnimationFrame(tick);
@@ -672,7 +706,7 @@ if(!RM)requestAnimationFrame(tick);
 /* filters */
 $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
  $$('#work [data-c]').forEach(el=>el.hidden=!(f==='all'||el.dataset.c.split(' ').includes(f)));
- const m=$('#minis');m.hidden=!$$('#minis .mini').some(x=>!x.hidden)}));
+ const m=$('#minis');m.hidden=!$$('#minis .mini').some(x=>!x.hidden);$$('#work .proj:not([hidden]),#minis .mini:not([hidden])').forEach((el,i)=>{el.classList.remove('pop');void el.offsetWidth;el.style.animationDelay=i*70+'ms';el.classList.add('pop')})}));
 
 $$('a.fig').forEach(a=>a.addEventListener('click',()=>{const c=$$('.chip')[0];if(c.getAttribute('aria-pressed')!=='true')c.click()}));
 
@@ -777,6 +811,46 @@ function redact(on){redOn=on;dRed.setAttribute('aria-pressed',on);dock.classList
   $('#rsTags').innerHTML=Object.entries(c).map(([k,v])=>`<span>${k}<em>${v}</em></span>`).join('');setTimeout(()=>{if(redOn)rs.hidden=false},RM?0:1100)}
  else{$$('.pii.on').forEach(x=>x.classList.remove('on'));rs.hidden=true}}
 dRed.addEventListener('click',()=>redact(!redOn));$('#rsBtn').addEventListener('click',()=>{redact(false);toast('Page revealed')});
+
+/* motion */
+{
+ /* restore plain name text once the intro has played, so search and other tools read it normally */
+ setTimeout(()=>$$('.hero h1>span[data-w]').forEach(s=>s.textContent=s.dataset.w),RM?0:2300);
+ addEventListener('animationend',e=>{if(e.animationName==='hiIn')e.target.classList.remove('hi')});
+
+ /* ticker */
+ const TK=['Sparse autoencoders','Parda','WebGPU','Gemma Scope','Activation steering','TenderGraph India','ONNX Runtime Web','EEG and ECG fusion','Sentinel-2 super-resolution','IEEE Best Paper','TransformerLens','Power BI'];
+ $('#tick').innerHTML=[...TK,...TK].map(t=>`<span>${t}</span>`).join('');
+
+ /* scroll reveals with stagger; anything already on screen at load is left alone */
+ const groups=[['h2',1],['.do .cols>div'],['.xr'],['.fig'],['.whead .chips'],['.proj>div'],['.mini'],['.pub'],['.tl li'],['.sk>div'],['.edu>div'],['#contact p'],['#contact .mail'],['#contact .cta']];
+ const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(e.target._rv||e.target).classList.add('in');revObs.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ if(!RM)groups.forEach(([sel,h])=>{let n=0,prev=null;$$(sel).forEach(el=>{if(el.closest('.hero'))return;if(el.getBoundingClientRect().top<innerHeight*.92)return;if(el.parentElement!==prev){n=0;prev=el.parentElement}el.classList.add(h?'rv-h':'rv');el.style.setProperty('--d',(n++%4)*0.09+'s');if(h){el.parentElement._rv=el;revObs.observe(el.parentElement)}else revObs.observe(el)})});
+
+ /* count-ups */
+ const cnt=el=>{const m=el.textContent.trim().match(/^(\d+(?:\.\d+)?)(\D*)$/);if(!m||+m[1]===0)return;const v=+m[1],dp=(m[1].split('.')[1]||'').length,suf=m[2],t0=performance.now(),D=1500;
+  const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);el.textContent=(v*e).toFixed(dp)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ const cntObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);cntObs.unobserve(e.target)}}),{threshold:.6});
+ if(!RM)$$('.cu,.stats b,.mini .big').forEach(el=>cntObs.observe(el));
+
+ /* spotlight, tilt and magnetic buttons (pointer devices only) */
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ $$('.fig,.mini,.vis,.edu>div').forEach(el=>{el.classList.add('glow');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')});
+  el.addEventListener('pointerleave',()=>el.style.setProperty('--my','-300%'))});
+ if(fine&&!RM){
+  $$('.fig,.mini').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transition='transform .12s ease-out,background-color .2s,border-color .2s';el.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-4px)`});
+   el.addEventListener('pointerleave',()=>{el.style.transition='transform .6s cubic-bezier(.16,1,.3,1),background-color .2s,border-color .2s';el.style.transform=''})});
+  $$('.hero .btn,#contact .btn').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transition='transform .15s ease-out,background .2s,color .2s';el.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.22).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.35).toFixed(1)}px)`});
+   el.addEventListener('pointerleave',()=>{el.style.transition='transform .5s cubic-bezier(.16,1,.3,1),background .2s,color .2s';el.style.transform=''})});
+ }
+
+ /* timeline draws itself; hero grid drifts on scroll */
+ const tl=$('.tl'),lis=$$('.tl li'),gb=$('.gridbox');let ticking=false;
+ const onScroll=()=>{ticking=false;const r=tl.getBoundingClientRect(),line=innerHeight*.62;tl.style.setProperty('--p',Math.max(0,Math.min(1,(line-r.top)/r.height)).toFixed(3));lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<line));
+  if(!RM&&!gb.classList.contains('hi'))gb.style.transform=`translateY(${(Math.min(scrollY,900)*.12).toFixed(1)}px)`};
+ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+}
 
 /* command palette */
 const CMD=[['About','Section','#about'],['Experience','Section','#experience'],['Innerverse Private Ltd internship','Experience','#experience'],['Projects and research','Section','#work'],['Parda: PII redaction','Project','#work'],['CAUSE hallucination audit','Project','#work'],['GPT-2 feature steering','Project','#work'],['TenderGraph India','Project','#work'],['Brain-Heart Fusion','Project','#work'],['SYNAPSE-SR','Project','#work'],['Publications','Section','#papers'],['Timeline','Section','#path'],['Skills and education','Section','#skills'],['Contact','Section','#contact'],
