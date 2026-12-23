@@ -974,7 +974,7 @@ ${A(p.tags).length?`<div class="stack">${A(p.tags).map(t=>`<span>${E(t)}</span>`
  const D=window.CJ_DEFAULT||{},C=window.CJ_CONFIG||{};let data=D;
  if(C.url&&C.anonKey){
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),3000);
-   const r=await fetch(C.url.replace(/\/+$/,'')+'/rest/v1/site_content?select=key,data',{headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey},signal:ctl.signal});clearTimeout(tm);
+   const r=await fetch(C.url.replace(/\/+$/,'')+'/rest/v1/site_content?select=key,data',{headers:{apikey:C.anonKey},signal:ctl.signal});clearTimeout(tm);
    if(!r.ok)throw new Error(r.status);const live={...D};(await r.json()).forEach(x=>{if(x&&x.key in D&&x.data!=null)live[x.key]=x.data});data=live;
    try{localStorage.setItem('cj-content',JSON.stringify(live))}catch(e){}}
   catch(e){try{const c=JSON.parse(localStorage.getItem('cj-content')||'null');if(c)data={...D,...c}}catch(_){}}}
