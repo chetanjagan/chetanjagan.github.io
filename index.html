@@ -7,7 +7,7 @@
 <title>Chetan Jagannatha</title>
 <meta name="claude:search" content="A personal portfolio website for a machine-learning engineer and researcher, in a soft corn-yellow and ink palette. Visitors read a short profile, explore projects through interactive visuals such as a before-and-after redaction slider, bar charts and signal animations, and follow links to live demos, code and papers. A floating toolbar can black out personal details across the page or rewrite project summaries from plain English to technical, plus a command-palette search.">
 <meta name="description" content="Chetan Jagannatha: ML systems and interpretability research. Parda, CAUSE audit, GPT-2 SAE steering, TenderGraph India and IEEE publications.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co; connect-src https://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FBEC5D">
 <meta name="author" content="Chetan Jagannatha">
@@ -213,8 +213,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
   </div>
   <div class="xp" id="experience">
    <h3>Experience</h3>
-   <div class="xr"><div><b>AI Product Intern</b><span>Innerverse Private Ltd</span></div><time><em class="now">Current</em>Dec 2026 to present</time></div>
-   <div class="xr"><div><b>Summer Research Intern</b><span>RV University, supervised by Dr. Rashmi S. Built and evaluated Brain-Heart Fusion, which became an IEEE DELCON 2026 paper.</span></div><time>May to Jul 2026</time></div>
+   <div id="xpl"></div>
   </div>
  </div>
 </section>
@@ -259,7 +258,6 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
    </div>
   </div>
 
-<div class="projs">
 <style>
 .ba{position:relative;overflow:hidden;border-radius:8px;background:#ddd;touch-action:pan-y;user-select:none;cursor:ew-resize}
 .ba img{display:block;width:100%;height:auto;pointer-events:none}
@@ -271,37 +269,6 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .ba .lb.l{left:10px}.ba .lb.r{right:10px}
 #baR{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 </style>
-  <article class="proj" data-c="sys" id="p-parda">
-   <div>
-    <h3>Parda: privacy-first redaction for Indian documents</h3>
-    <div class="meta"><span class="live">Live in the browser</span><span>Sep 2026 to present</span><span>English, Hindi, Kannada</span></div>
-    <p data-steer="parda">Parda finds and blacks out personal data in loan forms, payslips, ID cards and bank statements: Aadhaar and PAN numbers, phones, names, addresses, bank and UPI details, plus faces, signatures, QR codes and stamps. Two OCR engines, a fine-tuned multilingual GLiNER, checksum rules and a YOLO11n detector work together, and the whole pipeline runs on your device, so documents never leave it.</p>
-    <div class="stats s4">
-     <div><b>97.2%</b><span>fully hidden, vs 51.3% off-the-shelf with the same rules</span></div>
-     <div><b>87.4%</b><span>on unseen, phone-photographed layouts</span></div>
-     <div><b>165 s → 17 s</b><span>hardest page, after the WebGPU port</span></div>
-     <div><b>1.1 GB → 555 MB</b><span>text model, with 0.0 points of accuracy lost</span></div>
-    </div>
-    <p>I trained on 30,000 synthetic labelled documents, then ported everything to TypeScript with 51 golden-file parity tests in CI. Naive 8-bit quantization destroyed the model (36% agreement), so I quantized only its embedding table.</p>
-    <div class="links"><a href="https://chetanjagan.github.io/Parda/" target="_blank" rel="noopener">Try the live demo</a><a class="sec" href="https://github.com/chetanjagan/Parda" target="_blank" rel="noopener">Source code</a><a class="sec" href="https://huggingface.co/chetan-0804/parda-web-models" target="_blank" rel="noopener">Models on Hugging Face</a></div>
-    <div class="stack"><span>PyTorch</span><span>GLiNER</span><span>YOLO11</span><span>Tesseract</span><span>EasyOCR</span><span>ONNX Runtime Web</span><span>WebGPU</span><span>TypeScript</span></div>
-   </div>
-   <div class="vis">
-    <div class="seg" role="group" aria-label="Choose a document">
-     <button aria-pressed="true" data-doc="kyc">KYC form, phone photo</button>
-     <button aria-pressed="false" data-doc="kn">Kannada voter ID</button>
-     <button aria-pressed="false" data-doc="rent">Rental agreement</button>
-    </div>
-    <div class="ba" id="ba">
-     <img id="baA" src="kyc_b.jpg" alt="Document after Parda redaction, with personal details covered by black bars">
-     <div class="top"><img id="baB" src="kyc_a.jpg" alt="Original synthetic document before redaction"></div>
-     <div class="h"></div><span class="lb l">Redacted</span><span class="lb r">Original</span>
-     <input id="baR" type="range" min="0" max="100" value="50" aria-label="Drag to compare original and redacted document">
-    </div>
-    <p class="vcap">Drag across the page, or use the arrow keys. These are Parda's own outputs on synthetic test documents from the repository; I pixelated the stock face photos in the originals.</p>
-   </div>
-  </article>
-
 <style>
 .ab{display:grid;gap:14px}
 .ab .row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
@@ -315,30 +282,6 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 #abInfo{margin-top:16px;font-size:15px;min-height:4.5em;border-left:3px solid var(--mus);padding-left:12px}
 .verdict{display:inline-block;margin-top:6px;font:800 14px Archivo,sans-serif;font-stretch:115%;background:var(--bar);color:#F6E7B8;padding:5px 10px;border-radius:5px}
 </style>
-  <article class="proj flip" data-c="int" id="p-cause">
-   <div>
-    <h3>CAUSE: auditing a hallucination detector that can't see truth</h3>
-    <div class="meta"><span>Jun to Jul 2026, revised as v2</span><span>Gemma-2-2B-it, Gemma Scope SAE</span><span>Under review</span></div>
-    <p data-steer="cause">A logistic probe on Gemma Scope sparse-autoencoder features detects medical hallucinations on MedHallu with AUROC 0.99, far ahead of a zero-shot judge at chance. CAUSE is the intervention-based audit I designed to ask why. Negate a grounded answer and the probe drops to chance; swap one entity or number and it barely moves.</p>
-    <div class="stats">
-     <div><b>0.994</b><span>AUROC on an external set never used for training</span></div>
-     <div><b>0.499</b><span>grounded answer vs its own negation</span></div>
-     <div><b>1.9%</b><span>of the logit gap carried by hedge words</span></div>
-    </div>
-    <p>Version 2 tested my first explanation, hedging, and withdrew it. The probe survives a voice inversion that wipes out a word-level classifier, so it tracks a deeper signature of how the dataset was generated. Only interventions on the representation itself reveal that; a text-only audit would conclude "it's just wording".</p>
-    <div class="links"><a href="https://github.com/chetanjagan/gemma-mechanistic-audit" target="_blank" rel="noopener">Audit code and results</a></div>
-    <div class="stack"><span>PyTorch</span><span>Transformers</span><span>Gemma Scope</span><span>LEACE-style erasure</span><span>NLI verification</span><span>Bootstrap CIs</span></div>
-   </div>
-   <div class="vis">
-    <div class="seg" role="group" aria-label="Classifier to show">
-     <button aria-pressed="false" id="abTf">Compare a word-level classifier</button>
-    </div>
-    <div class="ab" id="ab"></div>
-    <div id="abInfo"></div>
-    <p class="vcap">Probe AUROC under counterfactual edits, from the repository's v2 results. The dashed line is chance. Select a bar for the edit behind it.</p>
-   </div>
-  </article>
-
 <style>
 .steer .pr{font:600 15px "Public Sans",sans-serif;padding:12px 14px;background:var(--panel);border-radius:8px;margin-bottom:12px}
 .steer .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -347,28 +290,6 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .steer mark{background:var(--mus);color:var(--onmus);padding:0 3px;border-radius:3px}
 @media(max-width:520px){.steer .out{grid-template-columns:1fr}}
 </style>
-  <article class="proj" data-c="int">
-   <div>
-    <h3>Steering GPT-2 with features it learned itself</h3>
-    <div class="meta"><span class="live">Live demo on Hugging Face</span><span>Jun to Jul 2026</span><span>GPT-2 Small, layer 8</span></div>
-    <p data-steer="gpt2">I trained a sparse autoencoder on GPT-2's layer-8 residual stream, splitting each 768-dimensional vector into 3,072 cleaner concept slots, and labelled features by reading their top activations. Adding a feature's decoder direction during generation proves it is causal: the visual-perception feature makes every steered story start seeing things.</p>
-    <div class="stats">
-     <div><b>96.4%</b><span>variance explained by the SAE</span></div>
-     <div><b>8</b><span>features confirmed causal by steering</span></div>
-     <div><b>21.8%</b><span>chain-of-thought faithfulness under activation patching</span></div>
-    </div>
-    <p>The faithfulness experiment extends Lanham et al. (2023). In the demo you pick a feature, set its strength, and compare a normal and a steered continuation side by side.</p>
-    <div class="links"><a href="https://huggingface.co/spaces/chetan-0804/gpt2-feature-steering" target="_blank" rel="noopener">Open the live demo</a><a class="sec" href="https://github.com/chetanjagan/llm-sae-interpretability" target="_blank" rel="noopener">Source code</a></div>
-    <div class="stack"><span>TransformerLens</span><span>SAELens</span><span>PyTorch</span><span>Gradio</span></div>
-   </div>
-   <div class="vis steer">
-    <div class="seg" role="group" aria-label="Choose a prompt" id="spr"></div>
-    <div class="pr" id="sp"></div>
-    <div class="out"><div><h4>Baseline</h4><span id="sb"></span></div><div><h4>Steered: feature #2793, +0.3</h4><span id="ss"></span></div></div>
-    <p class="vcap">Real generations from the repository. Highlighted words are visual-perception language: absent from every baseline, present in every steered output.</p>
-   </div>
-  </article>
-
 <style>
 .fun{display:grid;gap:12px}
 .fun .r{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
@@ -381,81 +302,19 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .checks b{font:800 22px Archivo,sans-serif;display:block}.checks span{font-size:13.5px;color:var(--soft);display:block;line-height:1.4;margin-top:4px}
 .wip{display:inline-block;font:700 13px "Public Sans",sans-serif;background:var(--mus2);color:var(--ink);padding:3px 10px;border-radius:999px}
 </style>
-  <article class="proj flip" data-c="data" id="p-tender">
-   <div>
-    <h3>TenderGraph India: spotting weak competition in public procurement</h3>
-    <div class="meta"><span class="wip">In progress</span><span>Nov 2026 to present</span><span>Python, Power BI</span></div>
-    <p data-steer="tender">A six-script Python pipeline turns two crawls of India's Central Public Procurement Portal (13 GB) into one validated table of contract awards from 2011 to 2026. On top of it, I'm building a Power BI audit dashboard with a star schema and red flags for single bids, supplier concentration and suspiciously short bidding windows.</p>
-    <p>To check the data is real, I matched it against the official Kerala and Tamil Nadu e-tender portals and against Competition Commission of India cartel orders, and found a court-confirmed cartel tender inside it.</p>
-    <div class="stack"><span>Python</span><span>Pandas</span><span>Power Query</span><span>Power BI</span><span>DAX</span></div>
-   </div>
-   <div class="vis">
-    <div class="fun" id="fun">
-     <div class="r"><div class="t"><span>Award rows across both crawls</span><b>4.9M</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
-     <div class="r"><div class="t"><span>Duplicates removed</span><b>1.45M</b></div><div class="tr"><div class="fl x" data-w="29.6"></div></div></div>
-     <div class="r"><div class="t"><span>Distinct, validated contract awards</span><b>3.47M</b></div><div class="tr"><div class="fl" data-w="70.8"></div></div></div>
-    </div>
-    <div class="checks">
-     <div><b>11 of 11</b><span>sampled awards matched state e-tender portals</span></div>
-     <div><b>6 cases</b><span>of CCI cartel orders cross-checked, covering 107 firms</span></div>
-     <div><b>1 cartel</b><span>court-confirmed tender found in the data</span></div>
-    </div>
-    <p class="vcap">Cleaning funnel from the pipeline; bar lengths are to scale.</p>
-   </div>
-  </article>
-
 <style>
 #ecg{color:var(--ink);width:100%;height:220px;display:block;border-radius:8px;background:var(--panel)}
 .leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--soft);margin-top:10px}
 .leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
 </style>
-  <article class="proj" data-c="data int">
-   <div>
-    <h3>Brain-Heart Fusion: reading emotion from EEG and ECG together</h3>
-    <div class="meta"><span>Summer research intern, RV University</span><span>May to Jul 2026</span><span>Supervisor: Dr. Rashmi S</span></div>
-    <p data-steer="bhf">I implemented and trained DBCMA, a dual-branch cross-modal attention network on raw EEG and ECG from the DREAMER dataset (23 subjects), and ran the subject-independent 5-fold evaluation and attention analysis. The work became a co-authored paper presented at IEEE DELCON 2026, BITS Pilani.</p>
-    <div class="stats">
-     <div><b>67.89%</b><span>arousal accuracy, 1.4 to 4.5 points above baselines</span></div>
-     <div><b>0.517</b><span>macro-F1, the honest metric on imbalanced labels</span></div>
-     <div><b>1.6×</b><span>attention around ECG R-peaks, above chance</span></div>
-    </div>
-    <p>The analysis also showed that plain accuracy misleads here: with imbalanced labels, macro-F1 tells the real story.</p>
-    <div class="stack"><span>PyTorch</span><span>Cross-modal attention</span><span>EEG</span><span>ECG</span><span>Subject-independent CV</span></div>
-   </div>
-   <div class="vis">
-    <canvas id="ecg" aria-label="Animated ECG trace with attention concentrated around each R-peak"></canvas>
-    <div class="leg"><span><i style="background:var(--ink)"></i>ECG trace</span><span><i style="background:var(--mus)"></i>Where attention concentrates</span></div>
-    <p class="vcap">Illustrative signal, drawn to show the finding: the model's attention gathers around R-peaks.</p>
-   </div>
-  </article>
-
 <style>
 #sr{width:100%;aspect-ratio:16/10;display:block;border-radius:8px;image-rendering:pixelated;background:var(--panel)}
 </style>
-  <article class="proj flip" data-c="sys">
-   <div>
-    <h3>SYNAPSE-SR: sharper satellite imagery for Smart India Hackathon</h3>
-    <div class="meta"><span>Smart India Hackathon 2026, SIH26142 (NTRO)</span><span>Team of 6</span><span>Cleared college round</span></div>
-    <p data-steer="sr">Our team built a deep-learning system that upscales Sentinel-2 imagery from 10 m to 2 m per pixel, combining a physics-based baseline with a Mamba-based network. I contributed architectural refinements that improved the model and sourced the datasets for training and evaluation.</p>
-    <div class="stats">
-     <div><b>5 of 7</b><span>measures led on the ESA opensr-test benchmark</span></div>
-     <div><b>178</b><span>benchmark scenes evaluated</span></div>
-     <div><b>5×</b><span>finer ground resolution, 10 m to 2 m</span></div>
-    </div>
-    <p>National result awaited.</p>
-    <div class="stack"><span>PyTorch</span><span>Mamba</span><span>Sentinel-2</span><span>Super-resolution</span></div>
-   </div>
-   <div class="vis">
-    <div class="seg" role="group" aria-label="Resolution">
-     <button aria-pressed="true" data-r="10">10 m per pixel</button>
-     <button aria-pressed="false" data-r="2">2 m per pixel</button>
-    </div>
-    <canvas id="sr" aria-label="Synthetic landscape shown at coarse and fine resolution"></canvas>
-    <p class="vcap">Illustration of the resolution change on a generated landscape, not real satellite output.</p>
-   </div>
-  </article>
-
-</div>
+<style>
+.proj.novis{grid-template-columns:minmax(0,1fr)}
+.pimg{display:block;width:100%;height:auto;border-radius:8px}
+</style>
+<div class="projs" id="projs"></div>
 <style>
 .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
 .mini{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
@@ -465,27 +324,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 .mini .links a{min-height:40px;font-size:14px}
 @media(max-width:900px){.minis{grid-template-columns:1fr}}
 </style>
-  <div class="minis" id="minis">
-   <div class="mini" data-c="int">
-    <h3>Safety steering in Gemma-2</h3>
-    <div class="meta"><span>Jun to Jul 2026</span></div>
-    <div class="big">0% refusals</div>
-    <p>A probe over 16,384 SAE latents in Gemma-2-2B-it separates safe from unsafe prompts and stays robust to jailbreak wrappers (94.5% vs 94.8%). Steering along it drove refusals to 0% with 0% benign degradation.</p>
-   </div>
-   <div class="mini" data-c="data">
-    <h3>Rerouting traffic after accidents</h3>
-    <div class="meta"><span>IEEE ICIIET 2025</span><span class="live">Best Paper Award</span></div>
-    <div class="big">28% faster</div>
-    <p>A three-tier hybrid rerouting system in SUMO and TraCI reached 86.7% rerouting success and cut emergency response time by 28% against four published benchmarks.</p>
-    <div class="links"><a class="sec" href="https://doi.org/10.1109/ICIIET65921.2025.11379308" target="_blank" rel="noopener">Read the paper</a></div>
-   </div>
-   <div class="mini" data-c="data">
-    <h3>Air pollution and heart and lung disease</h3>
-    <div class="meta"><span>IEEE RICE 2026</span><span>First author</span></div>
-    <div class="big">29 cities</div>
-    <p>Linking five pollutants to Global Burden of Disease death rates with Spearman and partial correlation and LOOCV-validated SVR. NO₂ predicted chronic respiratory and ischaemic heart disease better than PM2.5.</p>
-   </div>
-  </div>
+  <div class="minis" id="minis"></div>
  </div>
 </section>
 
@@ -504,12 +343,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 <section id="papers">
  <div class="wrap">
   <h2>Publications</h2>
-  <div class="pubs">
-   <div class="pub"><div class="y">2026</div><div><h3>Multi-Pollutant Correlates of Cardiorespiratory Disease Burden Across Indian Cities</h3><p>IEEE RICE 2026, CMR Engineering College, Hyderabad. First author, presented 6 November 2026.</p></div><span></span></div>
-   <div class="pub"><div class="y">2026</div><div><h3>Brain-Heart Fusion: Cross-Modal Attention Network for Physiological Emotion Recognition</h3><p>IEEE DELCON 2026, BITS Pilani, Rajasthan. Co-author, presented 21 November 2026.</p></div><span></span></div>
-   <div class="pub"><div class="y">2026</div><div><h3>CAUSE: An Intervention-Based Audit of Sparse-Autoencoder Safety Classifiers</h3><p>Sole author. Under review.</p></div><a href="https://github.com/chetanjagan/gemma-mechanistic-audit" target="_blank" rel="noopener">Code</a></div>
-   <div class="pub"><div class="y">2025</div><div><h3>Optimized Urban Traffic Simulation Using SUMO with Post-Accident Rerouting <span class="badge">Best Paper</span></h3><p>IEEE ICIIET 2025. Co-author.</p></div><a href="https://doi.org/10.1109/ICIIET65921.2025.11379308" target="_blank" rel="noopener">DOI</a></div>
-  </div>
+  <div class="pubs" id="pubs"></div>
  </div>
 </section>
 
@@ -526,17 +360,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
 <section id="path">
  <div class="wrap">
   <h2>Timeline</h2>
-  <ol class="tl">
-   <li><time>2024</time><div><b>Started B.Tech at RV University, Bengaluru</b><span>Computer Science and Engineering (Data Science), with a minor in Innovation, Entrepreneurship and Product Development. Expected 2028.</span></div></li>
-   <li><time>2025</time><div><b>Best Paper Award, IEEE ICIIET 2025</b><span>Post-accident traffic rerouting in SUMO.</span></div></li>
-   <li><time>May 2026</time><div><b>Summer research intern, RV University</b><span>Brain-Heart Fusion on EEG and ECG, through July.</span></div></li>
-   <li><time>Jun 2026</time><div><b>Interpretability and AI safety research</b><span>GPT-2 feature steering, the CAUSE audit and safety steering in Gemma-2.</span></div></li>
-   <li><time>Sep 2026</time><div><b>Started Parda</b><span>Now live, running entirely in the browser.</span></div></li>
-   <li><time>Nov 2026</time><div><b>Two conference presentations</b><span>IEEE RICE 2026 on 6 November as first author; IEEE DELCON 2026 on 21 November.</span></div></li>
-   <li><time>Nov 2026</time><div><b>Started TenderGraph India</b><span>Procurement red-flag analysis, in progress.</span></div></li>
-   <li><time>9 Dec 2026</time><div><b>Joined Innerverse Private Ltd</b><span>AI Product Intern.</span></div></li>
-   <li><time>Now</time><div><b>Smart India Hackathon 2026, Team SYNAPSE-SR</b><span>Cleared the college-level round; national result awaited.</span></div></li>
-  </ol>
+  <ol class="tl" id="tll"></ol>
  </div>
 </section>
 
@@ -556,10 +380,7 @@ nav.top a:hover,nav.top a.on{color:var(--ink);background:var(--mus2)}
  <div class="wrap">
   <h2>Skills and education</h2>
   <div class="sk" id="sk"></div>
-  <div class="edu">
-   <div><b>RV University, Bengaluru</b><span>B.Tech, Computer Science and Engineering (Data Science), expected 2028. CGPA 9.19. Minor in Innovation, Entrepreneurship and Product Development.</span></div>
-   <div><b>Microsoft certification</b><span>Generative AI in Azure AI Foundry.</span></div>
-  </div>
+  <div class="edu" id="edu"></div>
  </div>
 </section>
 
@@ -577,9 +398,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  <div class="wrap">
   <h2>Let's work on something that has to be right.</h2>
   <p>I'm open to research internships and ML engineering roles, especially in interpretability, AI safety and privacy-preserving systems.</p>
-  <div class="mail"><code>chethanjagannathabtech24@rvu.edu.in</code><button class="btn fill" type="button" data-copy="chethanjagannathabtech24@rvu.edu.in">Copy email</button></div>
+  <div class="mail"><code id="cmail">chethanjagannathabtech24@rvu.edu.in</code><button class="btn fill" type="button" data-copy="chethanjagannathabtech24@rvu.edu.in">Copy email</button></div>
   <div class="cta">
-   <a class="btn" href="mailto:chethanjagannathabtech24@rvu.edu.in">Write an email</a>
+   <a class="btn" id="mailto" href="mailto:chethanjagannathabtech24@rvu.edu.in">Write an email</a>
    <a class="btn" href="https://linkedin.com/in/chetanj0804" target="_blank" rel="noopener">LinkedIn</a>
    <a class="btn" href="https://github.com/chetanjagan" target="_blank" rel="noopener">GitHub</a>
    <a class="btn" href="https://huggingface.co/chetan-0804" target="_blank" rel="noopener">Hugging Face</a>
@@ -767,8 +588,9 @@ nav.top{position:relative}nav.top a{position:relative;z-index:1}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-{
+window.__boot=function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
 
@@ -818,11 +640,14 @@ $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.
 $$('a.fig').forEach(a=>a.addEventListener('click',()=>{const c=$$('.chip')[0];if(c.getAttribute('aria-pressed')!=='true')c.click()}));
 
 /* Parda before/after */
+if($('#ba')){
 const ba=$('#ba'),baR=$('#baR');const setX=v=>ba.style.setProperty('--x',v+'%');
 baR.addEventListener('input',()=>setX(baR.value));
 $$('[data-doc]').forEach(b=>b.addEventListener('click',()=>{$$('[data-doc]').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=b.dataset.doc;$('#baA').src=`${d}_b.jpg`;$('#baB').src=`${d}_a.jpg`;baR.value=50;setX(50)}));
+}
 
 /* CAUSE bars */
+if($('#ab')){
 const AB=[
  {n:'Original answers, external set',v:.994,t:.943,base:1,d:'Grounded vs hallucinated answers the probe never saw in training or selection. The probe looks near-perfect.'},
  {n:'Answer negated',v:.499,d:'A grounded answer against the same answer negated, wording otherwise identical (283 pairs). The probe is at chance: it cannot tell a claim from its opposite.'},
@@ -833,23 +658,26 @@ abEl.innerHTML=AB.map((r,i)=>`<button class="row${r.base?' base':''}" data-i="${
 const abShow=i=>{$$('#ab .row').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));$('#abInfo').innerHTML=AB[i].d+(i===1?'<br><span class="verdict">Verdict: CONFOUNDED</span>':'')};
 $$('#ab .row').forEach(b=>b.addEventListener('click',()=>abShow(+b.dataset.i)));abShow(1);
 $('#abTf').addEventListener('click',e=>{tf=!tf;e.currentTarget.setAttribute('aria-pressed',tf);$$('#ab .fl.alt').forEach(x=>x.style.width=tf?x.dataset.w+'%':'0');if(tf)toast('Blue: TF-IDF word classifier');abShow(tf?3:1)});
+}
 
 /* steering */
+if($('#spr')){
 const ST=[
  {p:'The soldier walked into the hall and',b:'found me laying on my back in a sling while he was being used, but my blood drained from my body…',s:'stared through binoculars at four men, clearly confused. It was only after seeing what they were doing with the man — their faces, their eyes.',w:['stared','binoculars','seeing','faces','eyes']},
  {p:'She opened the door and',b:'smiled, the same way she did when she had seen her former lover come down. The air of happiness…',s:'stood before her husband as his face slowly sank to the floor, his eyes drifting the rest of the room…',w:['eyes drifting']},
  {p:'He stood at the top of the hill and',b:'just before his mouth was to close, looked up at the sky, the rain pouring down…',s:"smiled, the light of a candle in his right eye. He didn't do an allusion to anything he wanted…",w:['light','eye']},
  {p:'The general gave the order and',b:'the men were ordered upon him with a fine fine; a person of rank had to pay a fine…',s:'the students came towards it. He also looked into it. "H-how so. So in reality, is there any difference…"',w:['looked']}];
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#spr').innerHTML=ST.map((s,i)=>`<button type="button" aria-pressed="${i===0}" data-s="${i}">Prompt ${i+1}</button>`).join('');
 const stShow=i=>{const s=ST[i];$('#sp').textContent='“'+s.p+' …”';$('#sb').textContent=s.b;let h=esc(s.s);s.w.forEach(w=>{h=h.replace(new RegExp('\\b('+w+')\\b','i'),'<mark>$1</mark>')});$('#ss').innerHTML=h;$$('#spr button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i))};
 $$('#spr button').forEach(b=>b.addEventListener('click',()=>stShow(+b.dataset.s)));stShow(0);
+}
 
 /* bars grow when visible */
 const barObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fl:not(.alt)').forEach(f=>f.style.width=f.dataset.w+'%');barObs.unobserve(e.target)}}),{threshold:.3});
-[abEl,$('#fun')].forEach(x=>barObs.observe(x));
+[$('#ab'),$('#fun')].filter(Boolean).forEach(x=>barObs.observe(x));
 
 /* ECG */
+if($('#ecg')){
 const ec=$('#ecg'),ex=ec.getContext('2d');let eT=0,eVis=false;
 const ecgV=t=>{const p=t%1;const g=(m,s,a)=>a*Math.exp(-((p-m)**2)/(2*s*s));return g(.2,.025,.12)-g(.36,.01,.12)+g(.4,.012,1)-g(.44,.012,.25)+g(.65,.05,.25)};
 function ecgDraw(){const r=ec.getBoundingClientRect(),d=devicePixelRatio||1;if(ec.width!==Math.round(r.width*d)){ec.width=r.width*d;ec.height=r.height*d}ex.setTransform(d,0,0,d,0,0);
@@ -860,8 +688,10 @@ function ecgDraw(){const r=ec.getBoundingClientRect(),d=devicePixelRatio||1;if(e
 const ecgRO=new ResizeObserver(ecgDraw);ecgRO.observe(ec);
 const ecgObs=new IntersectionObserver(es=>{eVis=es[0].isIntersecting});ecgObs.observe(ec);
 function ecgLoop(){if(eVis){eT+=.006;ecgDraw()}requestAnimationFrame(ecgLoop)}if(!RM)requestAnimationFrame(ecgLoop);
+}
 
 /* super-resolution illustration */
+if($('#sr')){
 const sr=$('#sr'),sx=sr.getContext('2d');let res=10,srT=0,srBase=null;
 function noise(x,y){const s=Math.sin(x*12.9898+y*78.233)*43758.5453;return s-Math.floor(s)}
 function smooth(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const a=noise(xi,yi),b=noise(xi+1,yi),c=noise(xi,yi+1),d=noise(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
@@ -874,28 +704,15 @@ function srDraw(){const r=sr.getBoundingClientRect();const W=Math.round(r.width)
  sr.width=W;sr.height=H;const f=res===10?Math.max(4,Math.round(W/64)):Math.max(1,Math.round(W/320));const tw=Math.ceil(W/f),th=Math.ceil(H/f);const t=document.createElement('canvas');t.width=tw;t.height=th;const tc=t.getContext('2d');tc.imageSmoothingEnabled=true;tc.drawImage(srBase,0,0,tw,th);sx.imageSmoothingEnabled=false;sx.drawImage(t,0,0,tw,th,0,0,tw*f,th*f)}
 const srRO=new ResizeObserver(()=>{srBase=null;srDraw()});srRO.observe(sr);
 $$('[data-r]').forEach(b=>b.addEventListener('click',()=>{res=+b.dataset.r;$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));srDraw()}));
+}
 
-/* skills */
-const SK=[['Machine learning',['PyTorch','Hugging Face Transformers','GLiNER','Ultralytics YOLO','OCR: Tesseract, EasyOCR','Synthetic data','Benchmark design']],
- ['Interpretability',['TransformerLens','SAELens','Gemma Scope','Activation patching','Steering','Concept erasure']],
- ['Engineering and deployment',['ONNX Runtime Web','WebGPU','Quantization','GitHub Actions CI','Golden-file parity testing','Git','Flask']],
- ['Data science and analytics',['Power BI','DAX','Power Query','SQL: MySQL, SQLite','Pandas','NumPy','scikit-learn','Matplotlib','Statistical analysis']],
- ['Languages',['Python','TypeScript','Java','C','C++']]];
-$('#sk').innerHTML=SK.map(([h,l])=>`<div><h3>${h}</h3><div class="stack">${l.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
 
 /* steer the page */
-const STEER={
- hero:['I build AI tools that work, and then test whether they work for the right reasons.',null,'I build ML systems end to end, from synthetic data to WebGPU inference, and audit their representations with sparse autoencoders, steering and concept erasure.'],
- parda:['Parda blacks out private details in Indian documents before you share them: Aadhaar and PAN numbers, phone numbers, names, addresses, faces and signatures. It reads English, Hindi and Kannada, and it runs entirely on your own device, so your documents are never uploaded anywhere.',null,'Two OCR engines (Tesseract and EasyOCR) are searched separately. A fine-tuned multilingual GLiNER with 18 labels and regex-plus-checksum ID rules tag PII spans, which are mapped back to word boxes and merged so no gaps leak between words. A YOLO11n detector covers faces, signatures, QR codes and stamps (mAP50 1.000). Everything ships as ONNX models under ONNX Runtime Web and WebGPU, with no server.'],
- cause:['A tool for catching made-up medical answers looked almost perfect, so I tested whether it actually checks facts. It doesn\'t: flip an answer to say the opposite and it can\'t tell the difference. It learned a pattern in how the test data was written, not what is true.',null,'A logistic probe on Gemma Scope residual SAE features (layer 12, 16k latents) reaches AUROC 0.993 under question-grouped CV and 0.994 on an external set. CAUSE combines conditional V-information over surface baselines, exact logit-gap attribution, NLI-verified counterfactual twins, and mean-ablation and LEACE-style erasure against random nulls. Negation twins score 0.499 and entity swaps 0.593; the control-calibrated verdict is CONFOUNDED.'],
- gpt2:['Language models store ideas in a tangle that is hard to read. I trained a tool that untangles one layer of GPT-2 into thousands of separate concepts, named the clearest ones, then turned them up and down to change what the model writes, proving they really drive its behaviour.',null,'An SAE (768 to 3,072 latents, ReLU encoder, L1 coefficient 3e-2, unit-norm decoder columns) trained on GPT-2 Small\'s layer-8 residual stream reaches 96.4% explained variance, mean L0 of 52 and 17% dead latents. Adding a feature\'s decoder direction to the residual stream at coefficient 0.3 drives on-concept generation; outputs degrade from 0.6 upwards.'],
- tender:['Every government contract award in India is published online, but the data is huge and messy. I cleaned 15 years of it into one reliable table, and I\'m building a dashboard that flags contracts where competition looks suspiciously weak, such as tenders with only one bidder.',null,'Six Python scripts merge two crawls of the CPPP (13 GB, 4.9M award rows), remove 1.45M duplicates and validate 3.47M distinct awards from 2011 to 2026. The Power BI model uses Power Query and a star schema, with DAX measures for single-bid rate, supplier concentration and short bidding windows.'],
- bhf:['Can a computer tell how excited or calm someone feels from their brain waves and heartbeat? I built and trained a model that reads both signals together, tested it fairly on people it had never seen, and co-wrote the paper about it.',null,'DBCMA is a dual-branch cross-modal attention network over raw EEG and ECG from DREAMER (23 subjects). I implemented and trained it, ran subject-independent 5-fold cross-validation and analysed its attention maps. The work was co-authored into an IEEE DELCON 2026 paper.'],
- sr:['Free satellite photos are too blurry to see small things on the ground. Our team built an AI that makes them five times sharper, and it came out ahead on most measures of a European Space Agency benchmark.',null,'SYNAPSE-SR performs 5x super-resolution of Sentinel-2 imagery (10 m to 2 m ground sampling distance), pairing a physics-based baseline with a Mamba-based network. I contributed architectural refinements and sourced training and evaluation data; it led 5 of 7 metrics on ESA\'s opensr-test across 178 scenes.']};
-$$('[data-steer]').forEach(el=>STEER[el.dataset.steer][1]=el.textContent);
+const STEER={};$$('[data-steer]').forEach(el=>{STEER[el.dataset.steer]=[el.dataset.plain||null,el.textContent,el.dataset.tech||null]});
 const dock=$('#dock'),stPop=$('#stPop'),stR=$('#stR'),dSt=$('#dSt');const STN=['Plain English','Default','Technical'];
 function steer(v){v=+v;stR.value=v;stR.setAttribute('aria-valuetext',STN[v]);dock.dataset.s=v;
- $$('[data-steer]').forEach(el=>{const t=STEER[el.dataset.steer][v];if(el.textContent===t)return;el.classList.add('fade');
+ $$('[data-steer]').forEach(el=>{const S=STEER[el.dataset.steer]||[],t=S[v]||S[1];if(!t||el.textContent===t)return;el.classList.add('fade');
   setTimeout(()=>{el.textContent=t;if(redOn){wrapPII(el);el.querySelectorAll('.pii').forEach(x=>x.classList.add('on'))}el.classList.remove('fade');if(v!==1){el.classList.add('fresh');setTimeout(()=>el.classList.remove('fresh'),1400)}},RM?0:250)})}
 stR.addEventListener('input',()=>steer(stR.value));
 $$('.stl span').forEach(x=>x.addEventListener('click',()=>steer(x.dataset.v)));
@@ -1061,10 +878,10 @@ dRed.addEventListener('click',()=>redact(!redOn));$('#rsBtn').addEventListener('
     lens.style.backgroundImage=`url("${img.currentSrc||img.src}")`;lens.style.backgroundSize=`${(r.width*Z).toFixed(0)}px ${(ih*Z).toFixed(0)}px`;lens.style.backgroundPosition=`${(-(x*Z-LH)).toFixed(0)}px ${(-(y*Z-LH)).toFixed(0)}px`;lens.style.translate=`${(x-LH).toFixed(0)}px ${(y-LH).toFixed(0)}px`;lens.classList.add('on')});
    ba.addEventListener('pointerleave',()=>lens.classList.remove('on'))}
   /* floating previews on publications */
-  const PV=[{v:'IEEE RICE 2026',p:'CMR Engineering College, Hyderabad',d:'Presented 6 November 2026',r:'First author'},{v:'IEEE DELCON 2026',p:'BITS Pilani, Rajasthan',d:'Presented 21 November 2026',r:'Co-author'},{v:'Under review',p:'Intervention-based audit of SAE classifiers',d:'2026',r:'Sole author'},{v:'IEEE ICIIET 2025',p:'Post-accident traffic rerouting in SUMO',d:'2025',r:'Co-author',w:'Best Paper Award'}];
+  const PV=((window.__CJ||{}).papers||[]).map(x=>({v:x.venue||x.title,p:x.where||'',d:x.when||'',r:x.role||'',w:x.award||''}));
   const pv=document.createElement('div');pv.id='pv';pv.setAttribute('aria-hidden','true');document.body.append(pv);let px=0,py=0,qx=0,qy=0,prun=false,pon=false;
   const pstep=()=>{qx+=(px-qx)*.16;qy+=(py-qy)*.16;pv.style.translate=`${qx.toFixed(1)}px ${qy.toFixed(1)}px`;if(pon||Math.abs(px-qx)+Math.abs(py-qy)>.5)requestAnimationFrame(pstep);else prun=false};
-  $$('.pub').forEach((row,i)=>{const d=PV[i];if(!d)return;row.addEventListener('pointerenter',e=>{pv.innerHTML=`<b>${d.v}</b><span>${d.p}</span><span>${d.d}, ${d.r}</span>${d.w?`<em>${d.w}</em>`:''}`;px=qx=e.clientX+24;py=qy=e.clientY+18;pon=true;pv.classList.add('on');if(!prun){prun=true;requestAnimationFrame(pstep)}});
+  $$('.pub').forEach((row,i)=>{const d=PV[i];if(!d)return;row.addEventListener('pointerenter',e=>{pv.innerHTML=`<b>${esc(d.v)}</b>${d.p?`<span>${esc(d.p)}</span>`:''}${d.d||d.r?`<span>${esc([d.d,d.r].filter(Boolean).join(', '))}</span>`:''}${d.w?`<em>${esc(d.w)}</em>`:''}`;px=qx=e.clientX+24;py=qy=e.clientY+18;pon=true;pv.classList.add('on');if(!prun){prun=true;requestAnimationFrame(pstep)}});
    row.addEventListener('pointermove',e=>{px=Math.min(e.clientX+24,innerWidth-290);py=Math.min(e.clientY+18,innerHeight-170)});row.addEventListener('pointerleave',()=>{pon=false;pv.classList.remove('on')})});
   /* content leans with scroll speed (never the pinned sections) */
   const SK=$$('.figs .wrap,.do .wrap,.whead,#minis,#papers .wrap,#skills .wrap,.giant');let ly=scrollY,sk=0,srun=false;
@@ -1095,15 +912,15 @@ dRed.addEventListener('click',()=>redact(!redOn));$('#rsBtn').addEventListener('
 }
 
 /* command palette */
-const CMD=[['About','Section','#about'],['Experience','Section','#experience'],['Innerverse Private Ltd internship','Experience','#experience'],['Projects and research','Section','#work'],['Parda: PII redaction','Project','#work'],['CAUSE hallucination audit','Project','#work'],['GPT-2 feature steering','Project','#work'],['TenderGraph India','Project','#work'],['Brain-Heart Fusion','Project','#work'],['SYNAPSE-SR','Project','#work'],['Publications','Section','#papers'],['Timeline','Section','#path'],['Skills and education','Section','#skills'],['Contact','Section','#contact'],
+const CMD=[['About','Section','#about'],['Experience','Section','#experience'],...((window.__CJ||{}).experience||[]).map(x=>[x.role+(x.org?' at '+x.org.split(/[,.]/)[0]:''),'Experience','#experience']),['Projects and research','Section','#work'],...((window.__CJ||{}).projects||[]).filter(x=>!x.hidden).map(x=>[x.title.split(':')[0],'Project','#work']),['Publications','Section','#papers'],['Timeline','Section','#path'],['Skills and education','Section','#skills'],['Contact','Section','#contact'],
  ['Parda live demo','Link','https://chetanjagan.github.io/Parda/'],['Parda source code','Link','https://github.com/chetanjagan/Parda'],['GPT-2 steering demo','Link','https://huggingface.co/spaces/chetan-0804/gpt2-feature-steering'],['GPT-2 SAE code','Link','https://github.com/chetanjagan/llm-sae-interpretability'],['CAUSE audit code','Link','https://github.com/chetanjagan/gemma-mechanistic-audit'],['ICIIET 2025 paper (DOI)','Link','https://doi.org/10.1109/ICIIET65921.2025.11379308'],['GitHub profile','Link','https://github.com/chetanjagan'],['LinkedIn profile','Link','https://linkedin.com/in/chetanj0804'],['Copy email address','Action','copy'],['Redact this page with Parda','Action','redact'],['Steer page: plain English','Action','steer0'],['Steer page: technical detail','Action','steer2'],['Steer page: default','Action','steer1'],...Object.entries(LAB).map(([id,l])=>['Probe: '+l.split(':')[0].toLowerCase(),'Feature #'+id,'probe'+id])];
 const pal=$('#pal'),pq=$('#pq'),pl=$('#pl');let sel=0,cur=[];
 const scrollProj=n=>{const a=$$('#work .proj h3, #work .mini h3').find(h=>h.textContent.toLowerCase().includes(n.split(/[:\s]/)[0].toLowerCase()));return a?a.closest('.proj,.mini'):null};
 function render(){const q=pq.value.toLowerCase().trim();cur=CMD.filter(c=>!q||c[0].toLowerCase().includes(q)||c[1].toLowerCase().includes(q));if(q)cur.sort((a,b)=>b[0].toLowerCase().startsWith(q)-a[0].toLowerCase().startsWith(q));sel=Math.min(sel,Math.max(0,cur.length-1));
- pl.innerHTML=cur.length?cur.map((c,i)=>`<li role="option" data-i="${i}" class="${i===sel?'on':''}" aria-selected="${i===sel}"><span>${c[0]}</span><small>${c[1]}</small></li>`).join(''):'<li>No matches. Try "Parda" or "paper".</li>'}
+ pl.innerHTML=cur.length?cur.map((c,i)=>`<li role="option" data-i="${i}" class="${i===sel?'on':''}" aria-selected="${i===sel}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></li>`).join(''):'<li>No matches. Try "Parda" or "paper".</li>'}
 function openPal(){pal.classList.add('open');pq.value='';sel=0;render();setTimeout(()=>pq.focus(),10)}
 function closePal(){pal.classList.remove('open');$('#kbtn').focus()}
-function run(c){if(!c)return;closePal();if(c[2]==='copy')return copy('chethanjagannathabtech24@rvu.edu.in');if(c[2]==='redact')return redact(!redOn);if(c[2].startsWith('steer'))return steer(c[2].slice(5));if(c[2].startsWith('probe')){probe(+c[2].slice(5));return scrollTo({top:0,behavior:RM?'auto':'smooth'})}if(c[2].startsWith('http')){const a=document.createElement('a');a.href=c[2];a.target='_blank';a.rel='noopener';a.click();return}
+function run(c){if(!c)return;closePal();if(c[2]==='copy')return copy(($('[data-copy]')||{}).dataset?.copy||'');if(c[2]==='redact')return redact(!redOn);if(c[2].startsWith('steer'))return steer(c[2].slice(5));if(c[2].startsWith('probe')){probe(+c[2].slice(5));return scrollTo({top:0,behavior:RM?'auto':'smooth'})}if(c[2].startsWith('http')){const a=document.createElement('a');a.href=c[2];a.target='_blank';a.rel='noopener';a.click();return}
  let t=c[1]==='Project'?scrollProj(c[0]):null;if(t){$$('.chip')[0].click();t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}else document.querySelector(c[2]).scrollIntoView({behavior:RM?'auto':'smooth'})}
 $('#kbtn').addEventListener('click',openPal);
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closePal():openPal()}else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openPal()}});
@@ -1112,7 +929,59 @@ pq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur
 pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)run(cur[+li.dataset.i])});
 pal.addEventListener('click',e=>{if(e.target===pal)closePal()});
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('#kbtn kbd').textContent='⌘K';
-}
+};
+</script>
+<script src="content.js"></script>
+<script src="config.js"></script>
+<script>
+window.CJ_VIS={"parda": "<div class=\"vis\">\n<div aria-label=\"Choose a document\" class=\"seg\" role=\"group\">\n<button aria-pressed=\"true\" data-doc=\"kyc\">KYC form, phone photo<\/button>\n<button aria-pressed=\"false\" data-doc=\"kn\">Kannada voter ID<\/button>\n<button aria-pressed=\"false\" data-doc=\"rent\">Rental agreement<\/button>\n<\/div>\n<div class=\"ba\" id=\"ba\">\n<img alt=\"Document after Parda redaction, with personal details covered by black bars\" id=\"baA\" src=\"kyc_b.jpg\"/>\n<div class=\"top\"><img alt=\"Original synthetic document before redaction\" id=\"baB\" src=\"kyc_a.jpg\"/><\/div>\n<div class=\"h\"><\/div><span class=\"lb l\">Redacted<\/span><span class=\"lb r\">Original<\/span>\n<input aria-label=\"Drag to compare original and redacted document\" id=\"baR\" max=\"100\" min=\"0\" type=\"range\" value=\"50\"/>\n<\/div>\n<p class=\"vcap\">Drag across the page, or use the arrow keys. These are Parda's own outputs on synthetic test documents from the repository; I pixelated the stock face photos in the originals.<\/p>\n<\/div>", "cause": "<div class=\"vis\">\n<div aria-label=\"Classifier to show\" class=\"seg\" role=\"group\">\n<button aria-pressed=\"false\" id=\"abTf\">Compare a word-level classifier<\/button>\n<\/div>\n<div class=\"ab\" id=\"ab\"><\/div>\n<div id=\"abInfo\"><\/div>\n<p class=\"vcap\">Probe AUROC under counterfactual edits, from the repository's v2 results. The dashed line is chance. Select a bar for the edit behind it.<\/p>\n<\/div>", "steer": "<div class=\"vis steer\">\n<div aria-label=\"Choose a prompt\" class=\"seg\" id=\"spr\" role=\"group\"><\/div>\n<div class=\"pr\" id=\"sp\"><\/div>\n<div class=\"out\"><div><h4>Baseline<\/h4><span id=\"sb\"><\/span><\/div><div><h4>Steered: feature #2793, +0.3<\/h4><span id=\"ss\"><\/span><\/div><\/div>\n<p class=\"vcap\">Real generations from the repository. Highlighted words are visual-perception language: absent from every baseline, present in every steered output.<\/p>\n<\/div>", "tender": "<div class=\"vis\">\n<div class=\"fun\" id=\"fun\">\n<div class=\"r\"><div class=\"t\"><span>Award rows across both crawls<\/span><b>4.9M<\/b><\/div><div class=\"tr\"><div class=\"fl\" data-w=\"100\"><\/div><\/div><\/div>\n<div class=\"r\"><div class=\"t\"><span>Duplicates removed<\/span><b>1.45M<\/b><\/div><div class=\"tr\"><div class=\"fl x\" data-w=\"29.6\"><\/div><\/div><\/div>\n<div class=\"r\"><div class=\"t\"><span>Distinct, validated contract awards<\/span><b>3.47M<\/b><\/div><div class=\"tr\"><div class=\"fl\" data-w=\"70.8\"><\/div><\/div><\/div>\n<\/div>\n<div class=\"checks\">\n<div><b>11 of 11<\/b><span>sampled awards matched state e-tender portals<\/span><\/div>\n<div><b>6 cases<\/b><span>of CCI cartel orders cross-checked, covering 107 firms<\/span><\/div>\n<div><b>1 cartel<\/b><span>court-confirmed tender found in the data<\/span><\/div>\n<\/div>\n<p class=\"vcap\">Cleaning funnel from the pipeline; bar lengths are to scale.<\/p>\n<\/div>", "ecg": "<div class=\"vis\">\n<canvas aria-label=\"Animated ECG trace with attention concentrated around each R-peak\" id=\"ecg\"><\/canvas>\n<div class=\"leg\"><span><i style=\"background:var(--ink)\"><\/i>ECG trace<\/span><span><i style=\"background:var(--mus)\"><\/i>Where attention concentrates<\/span><\/div>\n<p class=\"vcap\">Illustrative signal, drawn to show the finding: the model's attention gathers around R-peaks.<\/p>\n<\/div>", "sr": "<div class=\"vis\">\n<div aria-label=\"Resolution\" class=\"seg\" role=\"group\">\n<button aria-pressed=\"true\" data-r=\"10\">10 m per pixel<\/button>\n<button aria-pressed=\"false\" data-r=\"2\">2 m per pixel<\/button>\n<\/div>\n<canvas aria-label=\"Synthetic landscape shown at coarse and fine resolution\" id=\"sr\"><\/canvas>\n<p class=\"vcap\">Illustration of the resolution change on a generated landscape, not real satellite output.<\/p>\n<\/div>"};
+window.CJ_RENDER=function(D){
+ const $=s=>document.querySelector(s);
+ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const U=u=>{u=String(u??'').trim();return /^(https?:\/\/|mailto:)/i.test(u)||/^[\w.\/-]+$/.test(u)?E(u):'#'};
+ const A=x=>Array.isArray(x)?x:[];
+ const slug=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
+ const I=D.intro||{},le=$('.lede'),sb=$('.sub');
+ if(le){le.textContent=I.lede||'';le.dataset.plain=I.lede_plain||'';le.dataset.tech=I.lede_tech||''}
+ if(sb)sb.textContent=I.sub||'';
+ const em=String(I.email||'').trim();if(/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(em)){document.querySelectorAll('[data-copy]').forEach(b=>b.dataset.copy=em);const c=$('#cmail');if(c)c.textContent=em;const m=$('#mailto');if(m)m.href='mailto:'+em}
+ $('#xpl').innerHTML=A(D.experience).map(x=>`<div class="xr"><div><b>${E(x.role)}</b><span>${E(x.org)}</span></div><time>${x.current?'<em class="now">Current</em>':''}${E(x.dates)}</time></div>`).join('');
+ const meta=m=>A(m).length?`<div class="meta">${A(m).map(t=>`<span${t.style==='live'?' class="live"':t.style==='wip'?' class="wip"':''}>${E(t.text)}</span>`).join('')}</div>`:'';
+ const links=l=>A(l).filter(x=>x&&x.url).length?`<div class="links">${A(l).filter(x=>x&&x.url).map(x=>`<a${x.primary?'':' class="sec"'} href="${U(x.url)}" target="_blank" rel="noopener">${E(x.label||'Open')}</a>`).join('')}</div>`:'';
+ const cats=p=>E(A(p.categories).filter(c=>['sys','int','data'].includes(c)).join(' ')||'sys');
+ const P=A(D.projects).filter(p=>p&&!p.hidden),used=new Set();
+ $('#projs').innerHTML=P.filter(p=>p.size!=='small').map((p,i)=>{const v=p.visual||{};let vis='';
+   if(v.kind==='builtin'&&CJ_VIS[v.id]&&!used.has(v.id)){used.add(v.id);vis=CJ_VIS[v.id]}
+   else if(v.kind==='image'&&v.src)vis=`<div class="vis"><img class="pimg" src="${U(v.src)}" alt="${E(v.alt)}" loading="lazy">${v.caption?`<p class="vcap">${E(v.caption)}</p>`:''}</div>`;
+   const st=A(p.stats).filter(x=>x&&(x.value||x.label)),id=slug(p.id||p.title);
+   return `<article class="proj${i%2?' flip':''}${vis?'':' novis'}" data-c="${cats(p)}" id="p-${id}"><div>
+<h3>${E(p.title)}</h3>${meta(p.meta)}
+<p data-steer="p_${id}" data-plain="${E(p.summary_plain)}" data-tech="${E(p.summary_tech)}">${E(p.summary)}</p>
+${st.length?`<div class="stats${st.length===4?' s4':''}">${st.map(x=>`<div><b>${E(x.value)}</b><span>${E(x.label)}</span></div>`).join('')}</div>`:''}
+${A(p.details).filter(Boolean).map(t=>`<p>${E(t)}</p>`).join('')}
+${links(p.links)}
+${A(p.tags).length?`<div class="stack">${A(p.tags).map(t=>`<span>${E(t)}</span>`).join('')}</div>`:''}
+</div>${vis}</article>`}).join('');
+ const sm=P.filter(p=>p.size==='small'),mi=$('#minis');
+ mi.innerHTML=sm.map(p=>`<div class="mini" data-c="${cats(p)}"><h3>${E(p.title)}</h3>${meta(p.meta)}${p.big?`<div class="big">${E(p.big)}</div>`:''}<p>${E(p.summary)}</p>${links(p.links)}</div>`).join('');
+ mi.hidden=!sm.length;
+ $('#pubs').innerHTML=A(D.papers).map(x=>`<div class="pub"><div class="y">${E(x.year)}</div><div><h3>${E(x.title)}${x.badge?` <span class="badge">${E(x.badge)}</span>`:''}</h3>${x.line?`<p>${E(x.line)}</p>`:''}</div>${x.link_url?`<a href="${U(x.link_url)}" target="_blank" rel="noopener">${E(x.link_label||'Link')}</a>`:'<span></span>'}</div>`).join('');
+ $('#tll').innerHTML=A(D.timeline).map(x=>`<li><time>${E(x.when)}</time><div><b>${E(x.title)}</b><span>${E(x.text)}</span></div></li>`).join('');
+ $('#sk').innerHTML=A(D.skills).map(g=>`<div><h3>${E(g.group)}</h3><div class="stack">${A(g.items).map(t=>`<span>${E(t)}</span>`).join('')}</div></div>`).join('');
+ $('#edu').innerHTML=A(D.education).map(x=>`<div><b>${E(x.title)}</b><span>${E(x.text)}</span></div>`).join('');
+};
+(async()=>{
+ const D=window.CJ_DEFAULT||{},C=window.CJ_CONFIG||{};let data=D;
+ if(C.url&&C.anonKey){
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),3000);
+   const r=await fetch(C.url.replace(/\/+$/,'')+'/rest/v1/site_content?select=key,data',{headers:{apikey:C.anonKey,Authorization:'Bearer '+C.anonKey},signal:ctl.signal});clearTimeout(tm);
+   if(!r.ok)throw new Error(r.status);const live={...D};(await r.json()).forEach(x=>{if(x&&x.key in D&&x.data!=null)live[x.key]=x.data});data=live;
+   try{localStorage.setItem('cj-content',JSON.stringify(live))}catch(e){}}
+  catch(e){try{const c=JSON.parse(localStorage.getItem('cj-content')||'null');if(c)data={...D,...c}}catch(_){}}}
+ window.__CJ=data;
+ try{CJ_RENDER(data)}catch(e){console.error('content render failed, using built-in copy',e);window.__CJ=D;CJ_RENDER(D)}
+ window.__boot();
+})();
 </script>
 </body>
 </html>
